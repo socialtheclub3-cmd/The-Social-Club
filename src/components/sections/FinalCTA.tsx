@@ -3,14 +3,14 @@ import Button from '../ui/Button';
 import AnimatedSection from '../ui/AnimatedSection';
 import { useApp } from '../../context/AppContext';
 import { translations } from '../../data/translations';
+import { goToFreeAuditForm } from '../../utils/contactHelper';
 
 const FinalCTA: React.FC = () => {
   const { lang } = useApp();
   const t = translations[lang].finalCta;
 
   const handleScroll = (e: React.MouseEvent) => {
-    e.preventDefault();
-    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+    goToFreeAuditForm(e);
   };
 
   return (
