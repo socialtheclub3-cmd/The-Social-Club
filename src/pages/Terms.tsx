@@ -14,7 +14,7 @@ const Terms: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F8F4EE] dark:bg-[#121212] pt-24 pb-16 text-[#1E1E1E] dark:text-white transition-colors duration-300">
-      <SEO title="Terms & Conditions" description="Terms & Conditions for The Social Club Agency" />
+      <SEO title="Terms of Service" description="Terms of Service for The Social Club" url="/terms" />
       <div className="container-custom max-w-4xl mx-auto">
         <div className="mb-8">
           <Link to="/" className="text-[#A78BFA] font-bold hover:underline">
