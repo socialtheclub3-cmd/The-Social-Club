@@ -165,7 +165,10 @@ const emptyStudy = (): StorableCaseStudy => ({
   tagsAr: [''],
   description: '',
   descriptionAr: '',
+  deliverableSummary: '',
+  deliverableSummaryAr: '',
   logo: '',
+  isConcept: true,
   isFeatured: false,
   order: 99,
 });
@@ -423,8 +426,8 @@ const CaseStudyAdminView: React.FC<Props> = ({ isAr }) => {
           valueAr={editingStudy.nameAr}
           onChangeEn={(v) => setField('name', v)}
           onChangeAr={(v) => setField('nameAr', v)}
-          placeholderEn="e.g. Bloom Fashion Studio"
-          placeholderAr="مثال: بلوم للأزياء"
+          placeholderEn="e.g. Neighborhood Café"
+          placeholderAr="مثال: كافيه محلي عصري"
         />
         <BilingualRow
           labelEn="Category"
@@ -478,17 +481,31 @@ const CaseStudyAdminView: React.FC<Props> = ({ isAr }) => {
             />
           </div>
         </div>
-        <div className="flex items-center gap-3 pt-1">
-          <input
-            type="checkbox"
-            id="isFeatured"
-            className="w-4 h-4 rounded accent-[#A78BFA] cursor-pointer"
-            checked={editingStudy.isFeatured ?? false}
-            onChange={(e) => setField('isFeatured', e.target.checked)}
-          />
-          <label htmlFor="isFeatured" className="text-sm font-semibold text-[#1E1E1E] dark:text-white cursor-pointer">
-            {isAr ? 'مشروع مميز (Featured)' : 'Mark as Featured Project'}
-          </label>
+        <div className="flex flex-wrap items-center gap-6 pt-1">
+          <div className="flex items-center gap-3">
+            <input
+              type="checkbox"
+              id="isConcept"
+              className="w-4 h-4 rounded accent-[#A78BFA] cursor-pointer"
+              checked={editingStudy.isConcept !== false}
+              onChange={(e) => setField('isConcept', e.target.checked)}
+            />
+            <label htmlFor="isConcept" className="text-sm font-semibold text-[#1E1E1E] dark:text-white cursor-pointer">
+              {isAr ? 'نموذج إبداعي (Concept Work)' : 'Label as Concept Work'}
+            </label>
+          </div>
+          <div className="flex items-center gap-3">
+            <input
+              type="checkbox"
+              id="isFeatured"
+              className="w-4 h-4 rounded accent-[#A78BFA] cursor-pointer"
+              checked={editingStudy.isFeatured ?? false}
+              onChange={(e) => setField('isFeatured', e.target.checked)}
+            />
+            <label htmlFor="isFeatured" className="text-sm font-semibold text-[#1E1E1E] dark:text-white cursor-pointer">
+              {isAr ? 'مشروع مميز (Featured)' : 'Mark as Featured'}
+            </label>
+          </div>
         </div>
       </Section>
 
@@ -509,6 +526,16 @@ const CaseStudyAdminView: React.FC<Props> = ({ isAr }) => {
           placeholderEn="One-line summary shown on the card..."
           placeholderAr="ملخص يظهر على البطاقة..."
           multiline
+        />
+        <BilingualRow
+          labelEn="What We Made (Card Summary)"
+          labelAr="ما صممناه (ملخص الكارت)"
+          valueEn={editingStudy.deliverableSummary ?? ''}
+          valueAr={editingStudy.deliverableSummaryAr ?? ''}
+          onChangeEn={(v) => setField('deliverableSummary', v)}
+          onChangeAr={(v) => setField('deliverableSummaryAr', v)}
+          placeholderEn="e.g. 6 posts · 3 reels · 1 landing page"
+          placeholderAr="مثال: 6 بوستات · 3 ريلز · صفحة هبوط واحدة"
         />
         <div>
           <label className={LABEL_CLASS}>{isAr ? 'التاجز (Tags)' : 'Tags'}</label>
