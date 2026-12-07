@@ -60,10 +60,8 @@ class Particle {
 
 const InteractiveBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { lang } = useApp();
-  // We use dark mode detection from classList since context doesn't expose it directly in useApp (unless added)
-  // Actually, let's just read document element class
-  const isDark = document.documentElement.classList.contains('dark');
+  const { lang, theme } = useApp();
+  const isDark = theme === 'dark';
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
