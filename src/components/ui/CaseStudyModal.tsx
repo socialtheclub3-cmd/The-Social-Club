@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { X, CheckCircle2, BarChart3 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { goToFreeAuditForm } from '../../utils/contactHelper';
 
 export interface CaseStudy {
   id: string;
@@ -253,7 +254,11 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ study, onClose }) => {
               e.preventDefault();
               handleClose();
               setTimeout(() => {
-                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+                if (study.isConcept !== false) {
+                  goToFreeAuditForm();
+                } else {
+                  document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+                }
               }, 300);
             }}
             style={{
