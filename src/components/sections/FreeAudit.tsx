@@ -4,6 +4,7 @@ import AnimatedSection from '../ui/AnimatedSection';
 import Button from '../ui/Button';
 import { useApp } from '../../context/AppContext';
 import { translations } from '../../data/translations';
+import { goToFreeAuditForm } from '../../utils/contactHelper';
 
 const FreeAudit: React.FC = () => {
   const { lang } = useApp();
@@ -11,11 +12,7 @@ const FreeAudit: React.FC = () => {
   const t = translations[lang].freeAudit;
 
   const handleAuditClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    goToFreeAuditForm(e);
   };
 
   return (
