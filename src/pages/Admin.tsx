@@ -29,30 +29,30 @@ import {
   Calendar,
   Briefcase
 } from 'lucide-react';
+import { signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'firebase/auth';
+import { auth } from '../firebase';
 import { leadsService } from '../services/leadsService';
 import type { Lead, LeadStatus } from '../services/leadsService';
 import { useApp } from '../context/AppContext';
 import BlogAdminView from '../components/admin/BlogAdminView';
 import CaseStudyAdminView from '../components/admin/CaseStudyAdminView';
 import AnalyticsCharts from '../components/admin/AnalyticsCharts';
-
-const DEFAULT_PASSWORD = 'Thesocialclub26';
+import SEO from '../components/SEO';
 
 const Admin: React.FC = () => {
   const { lang } = useApp();
   const isAr = lang === 'ar';
   const ArrowBack = isAr ? ArrowRight : ArrowLeft;
   const NextArrow = isAr ? ChevronLeft : ChevronRight;
-  
-  console.log("Admin Dashboard Rendered - Checking Tabs");
 
-  // Authentication State
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    return sessionStorage.getItem('tsc_admin_logged') === 'true';
-  });
+  // Server-verified Firebase Auth state (no client-side password)
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [authChecking, setAuthChecking] = useState<boolean>(() => Boolean(auth));
+  const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [passwordError, setPasswordError] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [authLoading, setAuthLoading] = useState(false);
 
   // Data & Filters
   const [leads, setLeads] = useState<Lead[]>([]);
@@ -79,32 +79,58 @@ const Admin: React.FC = () => {
     projectDetails: '',
   });
 
-  // Load leads
+  // Listen to Firebase Auth state (verified server-side)
   useEffect(() => {
+    if (!auth) return;
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setIsAuthenticated(Boolean(user));
+      setAuthChecking(false);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  // Load leads ONLY after authentication succeeds
+  useEffect(() => {
+    if (!isAuthenticated) return;
     const unsubscribeLeads = leadsService.subscribe((data) => setLeads(data));
     return () => {
       unsubscribeLeads();
     };
-  }, []);
+  }, [isAuthenticated]);
 
-  const getSavedPassword = () => {
-    return localStorage.getItem('tsc_admin_password') || DEFAULT_PASSWORD;
-  };
-
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (passwordInput === getSavedPassword()) {
-      setIsAuthenticated(true);
-      sessionStorage.setItem('tsc_admin_logged', 'true');
-      setPasswordError(false);
-    } else {
-      setPasswordError(true);
+    if (!auth) {
+      setAuthError(
+        isAr
+          ? 'خدمة المصادقة (Firebase Auth) غير مفعلة في إعدادات البيئة.'
+          : 'Server authentication (Firebase Auth) is not configured in environment variables.'
+      );
+      return;
+    }
+
+    setAuthLoading(true);
+    setAuthError(null);
+    try {
+      await signInWithEmailAndPassword(auth, emailInput.trim(), passwordInput);
+      setPasswordInput('');
+    } catch {
+      setAuthError(
+        isAr
+          ? 'بيانات الدخول غير صحيحة. يرجى التحقق من البريد الإلكتروني وكلمة المرور.'
+          : 'Invalid credentials. Please check your admin email and password.'
+      );
+    } finally {
+      setAuthLoading(false);
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    if (auth) {
+      await signOut(auth).catch(() => {});
+    }
     setIsAuthenticated(false);
-    sessionStorage.removeItem('tsc_admin_logged');
+    setLeads([]);
     setPasswordInput('');
   };
 
@@ -245,6 +271,16 @@ const Admin: React.FC = () => {
     return `https://wa.me/${clean}?text=${encodeURIComponent(text)}`;
   };
 
+  // Auth Check Loading Screen
+  if (authChecking) {
+    return (
+      <div className="min-h-screen bg-[#FBF6EF] dark:bg-[#121212] flex items-center justify-center">
+        <SEO title="Admin CRM" url="/admin" noIndex />
+        <div className="w-8 h-8 rounded-full border-2 border-[#A78BFA] border-t-transparent animate-spin" />
+      </div>
+    );
+  }
+
   // Login Screen
   if (!isAuthenticated) {
     return (
@@ -252,6 +288,7 @@ const Admin: React.FC = () => {
         className="min-h-screen bg-[#FBF6EF] dark:bg-[#121212] flex items-center justify-center p-4 transition-colors duration-300 relative overflow-hidden"
         dir={isAr ? 'rtl' : 'ltr'}
       >
+        <SEO title="Admin CRM" url="/admin" noIndex />
         <div className="absolute w-[600px] h-[600px] bg-[#A78BFA]/15 blur-[140px] rounded-full pointer-events-none" />
 
         <div className="w-full max-w-md bg-white dark:bg-[#1E1E1E] rounded-3xl p-8 sm:p-10 border border-[#1E1E1E]/10 dark:border-white/10 shadow-2xl relative z-10">
@@ -263,14 +300,32 @@ const Admin: React.FC = () => {
               {isAr ? 'بوابة إدارة The Social Club' : 'The Social Club CRM'}
             </h1>
             <p className="text-xs text-[#1E1E1E]/60 dark:text-white/60 mt-1.5 leading-relaxed">
-              {isAr ? 'لوحة التحكم المركزية لبيانات ومتابعة صفقات العملاء' : 'Executive portal for lead pipeline & growth analytics'}
+              {isAr ? 'تسجيل دخول آمن لإدارة العملاء والمحتوى' : 'Secure admin sign-in for leads, blog & portfolio'}
             </p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-5">
+          <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-[#1E1E1E]/70 dark:text-white/70 mb-2">
-                {isAr ? 'كلمة المرور (Password)' : 'Password'}
+                {isAr ? 'البريد الإلكتروني للأدمن' : 'Admin Email'}
+              </label>
+              <input
+                type="email"
+                value={emailInput}
+                onChange={(e) => {
+                  setEmailInput(e.target.value);
+                  setAuthError(null);
+                }}
+                placeholder="admin@thesocialclubgrowth.com"
+                required
+                className="w-full text-sm font-semibold py-3.5 px-4 rounded-2xl bg-[#FBF6EF] dark:bg-[#121212] border border-[#1E1E1E]/10 dark:border-white/15 focus:outline-none focus:border-[#A78BFA] focus:ring-2 focus:ring-[#A78BFA]/20 text-[#1E1E1E] dark:text-white transition-all"
+                autoFocus
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-[#1E1E1E]/70 dark:text-white/70 mb-2">
+                {isAr ? 'كلمة المرور' : 'Password'}
               </label>
               <div className="relative">
                 <input
@@ -278,11 +333,11 @@ const Admin: React.FC = () => {
                   value={passwordInput}
                   onChange={(e) => {
                     setPasswordInput(e.target.value);
-                    setPasswordError(false);
+                    setAuthError(null);
                   }}
                   placeholder="••••••••••••"
-                  className="w-full text-center tracking-widest text-lg font-bold py-3.5 px-12 rounded-2xl bg-[#FBF6EF] dark:bg-[#121212] border border-[#1E1E1E]/10 dark:border-white/15 focus:outline-none focus:border-[#A78BFA] focus:ring-2 focus:ring-[#A78BFA]/20 text-[#1E1E1E] dark:text-white transition-all"
-                  autoFocus
+                  required
+                  className="w-full text-sm font-semibold py-3.5 px-4 pe-12 rounded-2xl bg-[#FBF6EF] dark:bg-[#121212] border border-[#1E1E1E]/10 dark:border-white/15 focus:outline-none focus:border-[#A78BFA] focus:ring-2 focus:ring-[#A78BFA]/20 text-[#1E1E1E] dark:text-white transition-all"
                 />
                 <button
                   type="button"
@@ -292,18 +347,21 @@ const Admin: React.FC = () => {
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
-              {passwordError && (
+              {authError && (
                 <p className="text-xs text-rose-500 font-bold mt-2 text-center">
-                  {isAr ? 'كلمة المرور غير صحيحة! يرجى التأكد والمحاولة مجدداً.' : 'Incorrect password! Please check and try again.'}
+                  {authError}
                 </p>
               )}
             </div>
 
             <button
               type="submit"
-              className="w-full py-4 px-6 rounded-2xl bg-[#A78BFA] hover:bg-[#906fe7] text-[#1E1E1E] font-black text-sm shadow-xl shadow-[#A78BFA]/25 transition-all duration-300 hover:scale-[1.01]"
+              disabled={authLoading}
+              className="w-full py-4 px-6 rounded-2xl bg-[#A78BFA] hover:bg-[#906fe7] disabled:opacity-60 text-[#1E1E1E] font-black text-sm shadow-xl shadow-[#A78BFA]/25 transition-all duration-300 hover:scale-[1.01] cursor-pointer"
             >
-              {isAr ? 'تسجيل الدخول للوحة التحكم ←' : 'Access CRM Dashboard →'}
+              {authLoading
+                ? isAr ? 'جاري التحقق...' : 'Signing in...'
+                : isAr ? 'تسجيل الدخول للوحة التحكم ←' : 'Access CRM Dashboard →'}
             </button>
           </form>
 
@@ -327,6 +385,7 @@ const Admin: React.FC = () => {
       className="min-h-screen bg-[#F8F4EE] dark:bg-[#111111] text-[#1E1E1E] dark:text-white transition-colors duration-300 pb-24"
       dir={isAr ? 'rtl' : 'ltr'}
     >
+      <SEO title="Admin CRM" url="/admin" noIndex />
       {/* Top Navigation */}
       <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#181818]/95 backdrop-blur-md border-b border-[#1E1E1E]/8 dark:border-white/10 px-6 py-3.5 shadow-xs">
         <div className="container-custom flex items-center justify-between">
