@@ -7,6 +7,7 @@ import { translations } from '../../data/translations';
 import CaseStudyModal, { type CaseStudy } from '../ui/CaseStudyModal';
 import { caseStudyService } from '../../services/caseStudyService';
 import type { StorableCaseStudy, ResultIconKey } from '../../data/caseStudyData';
+import { goToFreeAuditForm } from '../../utils/contactHelper';
 
 const ICON_MAP: Record<ResultIconKey, React.ElementType> = {
   TrendingUp,
@@ -151,10 +152,7 @@ const OurWork: React.FC = () => {
           <AnimatedSection delay={200} className="mt-12 text-center">
             <a
               href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-              }}
+              onClick={goToFreeAuditForm}
               className="inline-flex items-center gap-2 text-sm sm:text-base font-black text-[#1E1E1E] dark:text-white hover:text-[#A78BFA] transition-colors"
             >
               <span>{t.viewAllBtn}</span>
