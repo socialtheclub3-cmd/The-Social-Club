@@ -4,6 +4,7 @@ import Button from '../ui/Button';
 import InteractiveBackground from '../ui/InteractiveBackground';
 import { useApp } from '../../context/AppContext';
 import { translations } from '../../data/translations';
+import { goToFreeAuditForm } from '../../utils/contactHelper';
 
 const Hero: React.FC = () => {
   const [loaded, setLoaded] = useState(false);
@@ -112,7 +113,7 @@ const Hero: React.FC = () => {
               variant="primary"
               size="lg"
               id="hero-cta-primary"
-              onClick={handleScroll('#contact')}
+              onClick={goToFreeAuditForm}
             >
               {t.startProject}
             </Button>
