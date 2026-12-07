@@ -7,6 +7,7 @@ import type { BlogPost as BlogPostType } from '../data/blogData';
 import AnimatedSection from '../components/ui/AnimatedSection';
 import SEO from '../components/SEO';
 import { goToFreeAuditForm } from '../utils/contactHelper';
+import { localizePath } from '../utils/i18nRouting';
 
 import { defaultBlogPosts } from '../services/blogService';
 
@@ -30,11 +31,11 @@ const BlogPost: React.FC = () => {
         setPost(found);
         setLoading(false);
       } else if (!post) {
-        navigate('/blog');
+        navigate(localizePath('/blog', lang));
       }
     });
     return () => unsubscribe();
-  }, [id, navigate, post]);
+  }, [id, lang, navigate, post]);
 
   if (loading) return <div className="min-h-screen bg-[#FBF6EF] dark:bg-[#121212]" />;
   if (!post) return null;
@@ -51,7 +52,7 @@ const BlogPost: React.FC = () => {
         {/* Header Image & Meta */}
         <div className="container-custom">
           <Link
-            to="/blog"
+            to={localizePath('/blog', lang)}
             className="inline-flex items-center gap-2 text-sm font-bold text-[#1E1E1E]/60 dark:text-white/60 hover:text-[#A78BFA] dark:hover:text-[#A78BFA] transition-colors mb-8"
           >
             <ArrowLeft size={16} className={isAr ? 'rotate-180' : ''} />
@@ -122,7 +123,7 @@ const BlogPost: React.FC = () => {
               : "Send us your Instagram or website and we'll send you 3 quick wins within 48 hours."}
           </p>
           <a
-            href="/#contact"
+            href={`${localizePath('/', lang)}#contact`}
             onClick={goToFreeAuditForm}
             className="inline-block px-8 py-4 bg-white text-[#1E1E1E] font-black rounded-xl hover:scale-105 transition-transform"
           >
