@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Mail, MessageCircle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Logo from '../ui/Logo';
 import { useApp } from '../../context/AppContext';
 import { translations } from '../../data/translations';
+import { localizePath } from '../../utils/i18nRouting';
 
 const InstagramIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -25,10 +26,16 @@ const FacebookIcon = () => (
 
 const Footer: React.FC = () => {
   const { lang } = useApp();
+  const location = useLocation();
+  const navigate = useNavigate();
   const t = translations[lang].footer;
   const tn = translations[lang].nav;
   const ts = translations[lang].services;
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const homePath = localizePath('/', lang);
+  const privacyPath = localizePath('/privacy', lang);
+  const termsPath = localizePath('/terms', lang);
 
   const handleEmailClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -39,12 +46,12 @@ const Footer: React.FC = () => {
   };
 
   const footerNav = [
-    { label: tn.home, href: '/#home' },
-    { label: tn.services, href: '/#services' },
-    { label: tn.work, href: '/#work' },
-    { label: tn.process, href: '/#process' },
-    { label: tn.about, href: '/#about' },
-    { label: lang === 'ar' ? 'تواصل معنا' : 'Contact', href: '/#contact' },
+    { label: tn.home, href: `${homePath}#home` },
+    { label: tn.services, href: `${homePath}#services` },
+    { label: tn.work, href: `${homePath}#work` },
+    { label: tn.process, href: `${homePath}#process` },
+    { label: tn.about, href: `${homePath}#about` },
+    { label: lang === 'ar' ? 'تواصل معنا' : 'Contact', href: `${homePath}#contact` },
   ];
 
   const footerServices = [
@@ -55,12 +62,15 @@ const Footer: React.FC = () => {
 
   const handleScroll = (href: string) => (e: React.MouseEvent) => {
     e.preventDefault();
-    const hash = href.includes('#') ? '#' + href.split('#')[1] : href;
-    if (window.location.pathname !== '/') {
-      window.location.href = '/' + hash;
+    const [pathPart, hashPart] = href.split('#');
+    const targetPath = pathPart || homePath;
+    const isAlreadyOnHome =
+      location.pathname === targetPath || location.pathname === `${targetPath}/`;
+    if (!isAlreadyOnHome) {
+      navigate(`${targetPath}#${hashPart}`);
       return;
     }
-    const target = document.querySelector(hash);
+    const target = document.querySelector(`#${hashPart}`);
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -136,8 +146,8 @@ const Footer: React.FC = () => {
               {footerServices.map((service) => (
                 <li key={service}>
                   <a
-                    href="/#services"
-                    onClick={handleScroll('/#services')}
+                    href={`${homePath}#services`}
+                    onClick={handleScroll(`${homePath}#services`)}
                     className="text-sm text-white/70 hover:text-[#A78BFA] transition-colors duration-200"
                   >
                     {service}
@@ -198,11 +208,11 @@ const Footer: React.FC = () => {
               {t.copyright}
             </p>
             <div className="flex items-center gap-3 px-3 border-l border-white/10 rtl:border-r rtl:border-l-0">
-              <Link to="/privacy" className="text-xs text-white/40 hover:text-white transition-colors">
+              <Link to={privacyPath} className="text-xs text-white/40 hover:text-white transition-colors">
                 {lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}
               </Link>
               <span className="text-white/20">•</span>
-              <Link to="/terms" className="text-xs text-white/40 hover:text-white transition-colors">
+              <Link to={termsPath} className="text-xs text-white/40 hover:text-white transition-colors">
                 {lang === 'ar' ? 'شروط الاستخدام' : 'Terms of Service'}
               </Link>
             </div>
