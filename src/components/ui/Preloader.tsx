@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Preloader: React.FC = () => {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => typeof window !== 'undefined');
 
   useEffect(() => {
     // Hide preloader after 2 seconds
@@ -35,9 +35,9 @@ const Preloader: React.FC = () => {
             className="flex flex-col items-center gap-6"
           >
             {/* The brand logo text */}
-            <h1 className="text-7xl md:text-9xl font-black tracking-tighter text-[#1E1E1E] dark:text-white">
+            <div className="text-7xl md:text-9xl font-black tracking-tighter text-[#1E1E1E] dark:text-white" aria-hidden="true">
               t<span className="text-[#A78BFA]">s</span>c
-            </h1>
+            </div>
             
             {/* Loading indicator line */}
             <div className="h-1 w-32 bg-[#1E1E1E]/10 dark:bg-white/10 rounded-full overflow-hidden relative">
