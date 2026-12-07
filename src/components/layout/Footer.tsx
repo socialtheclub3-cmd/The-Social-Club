@@ -32,10 +32,10 @@ const Footer: React.FC = () => {
 
   const handleEmailClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    navigator.clipboard.writeText('hello@thesocialclubgrowth.com');
+    navigator.clipboard.writeText('socialtheclub.3@gmail.com');
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
-    window.location.href = 'mailto:hello@thesocialclubgrowth.com';
+    window.location.href = 'mailto:socialtheclub.3@gmail.com';
   };
 
   const footerNav = [
@@ -155,7 +155,7 @@ const Footer: React.FC = () => {
             <ul className="flex flex-col gap-4">
               <li>
                 <a
-                  href="mailto:hello@thesocialclubgrowth.com"
+                  href="mailto:socialtheclub.3@gmail.com"
                   onClick={handleEmailClick}
                   className="flex items-center gap-3 text-sm text-white/70 hover:text-[#A78BFA] transition-colors duration-200 group cursor-pointer"
                 >
@@ -163,7 +163,7 @@ const Footer: React.FC = () => {
                     <Mail size={14} />
                   </span>
                   <span>
-                    hello@thesocialclubgrowth.com
+                    socialtheclub.3@gmail.com
                     {copiedEmail && (
                       <span className="ml-2 rtl:ml-0 rtl:mr-2 text-[10px] text-white font-bold bg-[#A78BFA] px-2 py-0.5 rounded-full">
                         {lang === 'ar' ? 'تم النسخ!' : 'Copied!'}
