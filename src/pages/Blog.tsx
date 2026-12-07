@@ -46,7 +46,11 @@ const Blog: React.FC = () => {
 
   return (
     <div className="pt-24 min-h-screen bg-[#FBF6EF] dark:bg-[#121212] transition-colors duration-300">
-      <SEO title="Blog & Insights" description="Latest marketing insights, tips, and growth strategies from The Social Club." />
+      <SEO
+        title="Blog & Insights"
+        description="Practical guides on social media, paid ads, websites, and lead funnels for growing brands in Egypt and MENA."
+        url="/blog"
+      />
       {/* Header */}
       <section className="pt-16 pb-12 overflow-hidden">
         <div className="container-custom">
