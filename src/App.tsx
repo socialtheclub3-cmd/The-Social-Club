@@ -62,11 +62,16 @@ function App() {
       }>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/ar" element={<Home />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/ar/blog" element={<Blog />} />
           <Route path="/blog/:id" element={<BlogPost />} />
+          <Route path="/ar/blog/:id" element={<BlogPost />} />
           <Route path="/privacy" element={<Privacy />} />
+          <Route path="/ar/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/ar/terms" element={<Terms />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
