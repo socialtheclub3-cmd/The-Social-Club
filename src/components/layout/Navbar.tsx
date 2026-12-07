@@ -4,6 +4,7 @@ import Logo from '../ui/Logo';
 import Button from '../ui/Button';
 import { useApp } from '../../context/AppContext';
 import { translations } from '../../data/translations';
+import { goToFreeAuditForm } from '../../utils/contactHelper';
 
 const currencies = [
   { value: 'USD', label: 'USD ($)', flag: 'us' },
@@ -200,7 +201,10 @@ const Navbar: React.FC = () => {
               variant="primary"
               size="sm"
               id="nav-cta"
-              onClick={() => handleNavClick('/#contact')}
+              onClick={(e) => {
+                setMenuOpen(false);
+                goToFreeAuditForm(e);
+              }}
             >
               {t.cta}
             </Button>
@@ -300,7 +304,10 @@ const Navbar: React.FC = () => {
               variant="primary"
               size="lg"
               className="w-full"
-              onClick={() => handleNavClick('/#contact')}
+              onClick={(e) => {
+                setMenuOpen(false);
+                goToFreeAuditForm(e);
+              }}
             >
               {t.cta}
             </Button>
