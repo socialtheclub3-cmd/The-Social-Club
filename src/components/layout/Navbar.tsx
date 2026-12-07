@@ -68,10 +68,9 @@ const Navbar: React.FC = () => {
   const navLinks = [
     { label: t.home, href: '/#home', id: '#home' },
     { label: t.services, href: '/#services', id: '#services' },
-    { label: lang === 'ar' ? 'حاسبة النمو' : 'Growth Calc', href: '/#calculator', id: '#calculator' },
     { label: t.work, href: '/#work', id: '#work' },
     { label: t.about, href: '/#about', id: '#about' },
-    { label: lang === 'ar' ? 'نماذج الشراكة' : 'Partnership', href: '/#pricing', id: '#pricing' },
+    { label: lang === 'ar' ? 'مسارات العمل' : 'Pricing', href: '/#pricing', id: '#pricing' },
     { label: lang === 'ar' ? 'المدونة' : 'Blog', href: '/blog', id: '/blog' },
   ];
 
