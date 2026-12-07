@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext';
 import { CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
+import { localizePath } from '../utils/i18nRouting';
 
 const Terms: React.FC = () => {
   const { lang } = useApp();
@@ -14,10 +15,18 @@ const Terms: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F8F4EE] dark:bg-[#121212] pt-24 pb-16 text-[#1E1E1E] dark:text-white transition-colors duration-300">
-      <SEO title="Terms of Service" description="Terms of Service for The Social Club" url="/terms" />
+      <SEO
+        title={isAr ? 'شروط الاستخدام' : 'Terms of Service'}
+        description={
+          isAr
+            ? 'شروط الاستخدام لوكالة ذا سوشيال كلوب في مصر.'
+            : 'Terms of Service for The Social Club'
+        }
+        url="/terms"
+      />
       <div className="container-custom max-w-4xl mx-auto">
         <div className="mb-8">
-          <Link to="/" className="text-[#A78BFA] font-bold hover:underline">
+          <Link to={localizePath('/', lang)} className="text-[#A78BFA] font-bold hover:underline">
             {isAr ? '← العودة للرئيسية' : '← Back to Home'}
           </Link>
         </div>
