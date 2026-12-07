@@ -8,7 +8,6 @@ import ScrollProgress from './components/ui/ScrollProgress';
 import WhatsAppButton from './components/ui/WhatsAppButton';
 import CookieConsent from './components/ui/CookieConsent';
 import ExitIntentPopup from './components/ui/ExitIntentPopup';
-import LiveTicker from './components/ui/LiveTicker';
 import StickyCTA from './components/ui/StickyCTA';
 import Chatbot from './components/ui/Chatbot';
 import EasterEgg from './components/ui/EasterEgg';
@@ -54,7 +53,6 @@ function App() {
       {!isAdmin && <StickyCTA />}
       {!isAdmin && <WhatsAppButton />}
       {!isAdmin && <Chatbot />}
-      {!isAdmin && <LiveTicker />}
       {!isAdmin && <ExitIntentPopup />}
       {!isAdmin && <EasterEgg />}
       <Suspense fallback={
