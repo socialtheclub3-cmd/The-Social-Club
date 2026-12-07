@@ -64,7 +64,7 @@ const Privacy: React.FC = () => {
               <section>
                 <h2 className="text-2xl font-black mb-4">5. تواصل معنا</h2>
                 <p>إذا كانت لديك أي أسئلة حول سياسة الخصوصية أو ترغب في تعديل أو حذف بياناتك، تواصل معنا عبر: <br/>
-                <a href="mailto:hello@thesocialclubgrowth.com" className="text-[#A78BFA] font-bold">hello@thesocialclubgrowth.com</a></p>
+                <a href="mailto:socialtheclub.3@gmail.com" className="text-[#A78BFA] font-bold">socialtheclub.3@gmail.com</a></p>
               </section>
             </>
           ) : (
@@ -99,7 +99,7 @@ const Privacy: React.FC = () => {
               <section>
                 <h2 className="text-2xl font-black mb-4">5. Contact Us</h2>
                 <p>If you have any questions or wish to request data updates/deletion, please contact us at: <br/>
-                <a href="mailto:hello@thesocialclubgrowth.com" className="text-[#A78BFA] font-bold">hello@thesocialclubgrowth.com</a></p>
+                <a href="mailto:socialtheclub.3@gmail.com" className="text-[#A78BFA] font-bold">socialtheclub.3@gmail.com</a></p>
               </section>
             </>
           )}
