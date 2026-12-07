@@ -47,10 +47,10 @@ const Contact: React.FC = () => {
 
   const handleEmailClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    navigator.clipboard.writeText('socialtheclub.3@gmail.com');
+    navigator.clipboard.writeText('hello@thesocialclubgrowth.com');
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
-    window.location.href = 'mailto:socialtheclub.3@gmail.com';
+    window.location.href = 'mailto:hello@thesocialclubgrowth.com';
   };
 
   const serviceOptions = [
@@ -197,7 +197,7 @@ const Contact: React.FC = () => {
             </p>
 
             <div className="flex flex-col gap-5 mt-4">
-              <a href="mailto:socialtheclub.3@gmail.com" onClick={handleEmailClick} className="flex items-center gap-4 group cursor-pointer">
+              <a href="mailto:hello@thesocialclubgrowth.com" onClick={handleEmailClick} className="flex items-center gap-4 group cursor-pointer">
                 <div className="w-12 h-12 rounded-2xl bg-[#A78BFA]/15 flex items-center justify-center group-hover:bg-[#A78BFA] transition-colors duration-300">
                   <Mail size={18} className="text-[#A78BFA] group-hover:text-white transition-colors duration-300" />
                 </div>
@@ -206,7 +206,7 @@ const Contact: React.FC = () => {
                     {isAr ? 'البريد الإلكتروني' : 'Email'}
                     {copiedEmail && <span className="text-[10px] text-[#A78BFA] font-black bg-[#A78BFA]/10 px-2 py-0.5 rounded-full">{isAr ? 'تم النسخ!' : 'Copied!'}</span>}
                   </p>
-                  <p className="text-base font-black text-[#1E1E1E] dark:text-white group-hover:text-[#A78BFA] transition-colors">socialtheclub.3@gmail.com</p>
+                  <p className="text-base font-black text-[#1E1E1E] dark:text-white group-hover:text-[#A78BFA] transition-colors">hello@thesocialclubgrowth.com</p>
                 </div>
               </a>
 
@@ -229,7 +229,7 @@ const Contact: React.FC = () => {
               <div className="absolute top-0 right-0 w-32 h-32 bg-[#A78BFA]/20 blur-[50px] rounded-full pointer-events-none" />
               <p className="text-[10px] font-black uppercase tracking-widest text-[#A78BFA] mb-3 flex items-center gap-2">
                 <CheckCircle size={14} />
-                {isAr ? 'ضمان الاستجابة السريعة' : 'Rapid Response SLA'}
+                {isAr ? 'الرد خلال 24 ساعة' : '24-Hour Reply'}
               </p>
               <p className="text-xs text-white/80 leading-relaxed font-medium">
                 {t.responseGuarantee}
