@@ -1,49 +1,158 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Home (EN & AR) -->
   <url>
     <loc>https://thesocialclubgrowth.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/" />
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://thesocialclubgrowth.com/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Blog Index (EN & AR) -->
+  <url>
     <loc>https://thesocialclubgrowth.com/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/blog" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/blog" />
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://thesocialclubgrowth.com/ar/blog</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/blog" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar/blog" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/blog" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Blog Posts (EN & AR) -->
+  <url>
     <loc>https://thesocialclubgrowth.com/blog/cac-vs-ltv-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/blog/cac-vs-ltv-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar/blog/cac-vs-ltv-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/blog/cac-vs-ltv-guide" />
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://thesocialclubgrowth.com/ar/blog/cac-vs-ltv-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/blog/cac-vs-ltv-guide" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar/blog/cac-vs-ltv-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/blog/cac-vs-ltv-guide" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <url>
     <loc>https://thesocialclubgrowth.com/blog/meta-vs-google-ads-2026</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/blog/meta-vs-google-ads-2026" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar/blog/meta-vs-google-ads-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/blog/meta-vs-google-ads-2026" />
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://thesocialclubgrowth.com/ar/blog/meta-vs-google-ads-2026</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/blog/meta-vs-google-ads-2026" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar/blog/meta-vs-google-ads-2026" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/blog/meta-vs-google-ads-2026" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <url>
     <loc>https://thesocialclubgrowth.com/blog/reduce-cpl-real-estate</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/blog/reduce-cpl-real-estate" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar/blog/reduce-cpl-real-estate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/blog/reduce-cpl-real-estate" />
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://thesocialclubgrowth.com/ar/blog/reduce-cpl-real-estate</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/blog/reduce-cpl-real-estate" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar/blog/reduce-cpl-real-estate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/blog/reduce-cpl-real-estate" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <url>
     <loc>https://thesocialclubgrowth.com/blog/ecommerce-conversion-rate</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/blog/ecommerce-conversion-rate" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar/blog/ecommerce-conversion-rate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/blog/ecommerce-conversion-rate" />
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://thesocialclubgrowth.com/ar/blog/ecommerce-conversion-rate</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/blog/ecommerce-conversion-rate" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar/blog/ecommerce-conversion-rate" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/blog/ecommerce-conversion-rate" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Privacy Policy (EN & AR) -->
+  <url>
     <loc>https://thesocialclubgrowth.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/privacy" />
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://thesocialclubgrowth.com/ar/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/privacy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/privacy" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <!-- Terms of Service (EN & AR) -->
+  <url>
     <loc>https://thesocialclubgrowth.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/terms" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/terms" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://thesocialclubgrowth.com/ar/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thesocialclubgrowth.com/terms" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thesocialclubgrowth.com/ar/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thesocialclubgrowth.com/terms" />
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
