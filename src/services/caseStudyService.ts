@@ -1,20 +1,24 @@
 import { collection, doc, setDoc, deleteDoc, onSnapshot } from 'firebase/firestore';
 import { db } from '../firebase';
-import { defaultCaseStudies } from '../data/caseStudyData';
+import { defaultCaseStudies, LEGACY_DEMO_IDS } from '../data/caseStudyData';
 import type { StorableCaseStudy } from '../data/caseStudyData';
 
 export type { StorableCaseStudy };
 export { defaultCaseStudies };
 
-const STORAGE_KEY = 'tsc_case_studies';
+const STORAGE_KEY = 'tsc_case_studies_v2';
+
+const filterLegacy = (studies: StorableCaseStudy[]): StorableCaseStudy[] =>
+  studies.filter((s) => !LEGACY_DEMO_IDS.includes(s.id));
 
 export const caseStudyService = {
   // Local storage fallback
   getStudiesLocal: (): StorableCaseStudy[] => {
+    if (typeof window === 'undefined') return defaultCaseStudies;
     try {
       const data = localStorage.getItem(STORAGE_KEY);
       if (!data) return defaultCaseStudies;
-      const parsed: StorableCaseStudy[] = JSON.parse(data);
+      const parsed = filterLegacy(JSON.parse(data) as StorableCaseStudy[]);
       return parsed.length > 0 ? parsed : defaultCaseStudies;
     } catch {
       return defaultCaseStudies;
@@ -27,6 +31,8 @@ export const caseStudyService = {
     const localStudies = caseStudyService.getStudiesLocal();
     callback(localStudies);
 
+    if (typeof window === 'undefined') return () => {};
+
     const updateFromLocal = () => callback(caseStudyService.getStudiesLocal());
     window.addEventListener('tsc_casestudies_updated', updateFromLocal);
 
@@ -34,14 +40,12 @@ export const caseStudyService = {
       const unsubscribe = onSnapshot(
         collection(db, 'case_studies'),
         (snapshot) => {
-          let studies = snapshot.docs.map((d) => ({ ...d.data(), id: d.id } as StorableCaseStudy));
+          const allDocs = snapshot.docs.map((d) => ({ ...d.data(), id: d.id } as StorableCaseStudy));
+          let studies = filterLegacy(allDocs);
 
-          // If Firestore is empty, use local/defaults and seed them
+          // If Firestore only had legacy demo items or is empty, use concept defaults
           if (studies.length === 0) {
             studies = caseStudyService.getStudiesLocal();
-            studies.forEach((s) => {
-              setDoc(doc(db!, 'case_studies', s.id), s).catch(() => {});
-            });
           } else {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(studies));
           }
@@ -63,7 +67,6 @@ export const caseStudyService = {
   },
 
   saveStudy: async (study: StorableCaseStudy): Promise<StorableCaseStudy> => {
-    // Always save locally first so UI updates immediately even if Firestore permissions are restricted
     const studies = caseStudyService.getStudiesLocal();
     const existingIdx = studies.findIndex((s) => s.id === study.id);
     if (existingIdx >= 0) {
