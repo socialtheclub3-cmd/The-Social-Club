@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, MessageCircle, Lock } from 'lucide-react';
+import { Mail, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Logo from '../ui/Logo';
 import { useApp } from '../../context/AppContext';
@@ -27,16 +27,16 @@ const Footer: React.FC = () => {
   const { lang } = useApp();
   const t = translations[lang].footer;
   const tn = translations[lang].nav;
+  const ts = translations[lang].services;
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleEmailClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    navigator.clipboard.writeText('socialtheclub.3@gmail.com');
+    navigator.clipboard.writeText('hello@thesocialclubgrowth.com');
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
-    window.location.href = 'mailto:socialtheclub.3@gmail.com';
+    window.location.href = 'mailto:hello@thesocialclubgrowth.com';
   };
-  const ts = translations[lang].services;
 
   const footerNav = [
     { label: tn.home, href: '/#home' },
@@ -155,7 +155,7 @@ const Footer: React.FC = () => {
             <ul className="flex flex-col gap-4">
               <li>
                 <a
-                  href="mailto:socialtheclub.3@gmail.com"
+                  href="mailto:hello@thesocialclubgrowth.com"
                   onClick={handleEmailClick}
                   className="flex items-center gap-3 text-sm text-white/70 hover:text-[#A78BFA] transition-colors duration-200 group cursor-pointer"
                 >
@@ -163,7 +163,7 @@ const Footer: React.FC = () => {
                     <Mail size={14} />
                   </span>
                   <span>
-                    socialtheclub.3@gmail.com
+                    hello@thesocialclubgrowth.com
                     {copiedEmail && (
                       <span className="ml-2 rtl:ml-0 rtl:mr-2 text-[10px] text-white font-bold bg-[#A78BFA] px-2 py-0.5 rounded-full">
                         {lang === 'ar' ? 'تم النسخ!' : 'Copied!'}
@@ -206,14 +206,6 @@ const Footer: React.FC = () => {
                 {lang === 'ar' ? 'شروط الاستخدام' : 'Terms of Service'}
               </Link>
             </div>
-            <a
-              href="/admin"
-              className="text-white/20 hover:text-[#A78BFA] transition-colors p-1 ml-auto"
-              title="Portal"
-              aria-label="Admin Portal"
-            >
-              <Lock size={12} />
-            </a>
           </div>
           <p className="text-xs text-white/40">
             {t.tagline}
