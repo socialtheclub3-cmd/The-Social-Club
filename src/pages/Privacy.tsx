@@ -14,7 +14,7 @@ const Privacy: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F8F4EE] dark:bg-[#121212] pt-24 pb-16 text-[#1E1E1E] dark:text-white transition-colors duration-300">
-      <SEO title="Privacy Policy" description="Privacy Policy for The Social Club Agency" />
+      <SEO title="Privacy Policy" description="Privacy Policy for The Social Club" url="/privacy" />
       <div className="container-custom max-w-4xl mx-auto">
         <div className="mb-8">
           <Link to="/" className="text-[#A78BFA] font-bold hover:underline">
@@ -64,7 +64,7 @@ const Privacy: React.FC = () => {
               <section>
                 <h2 className="text-2xl font-black mb-4">5. تواصل معنا</h2>
                 <p>إذا كانت لديك أي أسئلة حول سياسة الخصوصية أو ترغب في تعديل أو حذف بياناتك، تواصل معنا عبر: <br/>
-                <a href="mailto:socialtheclub.3@gmail.com" className="text-[#A78BFA] font-bold">socialtheclub.3@gmail.com</a></p>
+                <a href="mailto:hello@thesocialclubgrowth.com" className="text-[#A78BFA] font-bold">hello@thesocialclubgrowth.com</a></p>
               </section>
             </>
           ) : (
@@ -99,7 +99,7 @@ const Privacy: React.FC = () => {
               <section>
                 <h2 className="text-2xl font-black mb-4">5. Contact Us</h2>
                 <p>If you have any questions or wish to request data updates/deletion, please contact us at: <br/>
-                <a href="mailto:socialtheclub.3@gmail.com" className="text-[#A78BFA] font-bold">socialtheclub.3@gmail.com</a></p>
+                <a href="mailto:hello@thesocialclubgrowth.com" className="text-[#A78BFA] font-bold">hello@thesocialclubgrowth.com</a></p>
               </section>
             </>
           )}
