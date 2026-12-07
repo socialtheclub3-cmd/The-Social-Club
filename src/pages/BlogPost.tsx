@@ -6,6 +6,7 @@ import { blogService } from '../services/blogService';
 import type { BlogPost as BlogPostType } from '../data/blogData';
 import AnimatedSection from '../components/ui/AnimatedSection';
 import SEO from '../components/SEO';
+import { goToFreeAuditForm } from '../utils/contactHelper';
 
 import { defaultBlogPosts } from '../services/blogService';
 
@@ -120,12 +121,13 @@ const BlogPost: React.FC = () => {
               ? 'أرسل لنا رابط إنستغرام أو موقعك، وخلال 48 ساعة نرسل لك 3 خطوات عملية سريعة.'
               : "Send us your Instagram or website and we'll send you 3 quick wins within 48 hours."}
           </p>
-          <Link
-            to="/#contact"
+          <a
+            href="/#contact"
+            onClick={goToFreeAuditForm}
             className="inline-block px-8 py-4 bg-white text-[#1E1E1E] font-black rounded-xl hover:scale-105 transition-transform"
           >
             {isAr ? 'احصل على تدقيق مجاني ←' : 'Get My Free Audit →'}
-          </Link>
+          </a>
         </div>
       </section>
     </div>
