@@ -26,6 +26,7 @@ export interface CaseStudy {
   industry: string;
   industryAr: string;
   logo?: string;
+  isConcept?: boolean;
 }
 
 interface CaseStudyModalProps {
@@ -157,7 +158,9 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ study, onClose }) => {
             borderRadius: '999px',
             marginBottom: 16,
           }}>
-            {isAr ? study.industryAr : study.industry}
+            {study.isConcept !== false
+              ? (isAr ? `نموذج إبداعي · ${study.industryAr}` : `CONCEPT · ${study.industry}`)
+              : (isAr ? study.industryAr : study.industry)}
           </span>
           <h2 style={{ color: 'white', fontSize: 'clamp(22px, 4vw, 28px)', fontWeight: 900, margin: '0 0 6px', lineHeight: 1.2 }}>
             {isAr ? study.nameAr : study.name}
@@ -179,10 +182,12 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ study, onClose }) => {
         {/* Body */}
         <div style={{ padding: '32px' }}>
 
-          {/* Results Grid */}
+          {/* Results / Concept Scope Grid */}
           <div style={{ marginBottom: 28 }}>
             <p style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#A78BFA', marginBottom: 14 }}>
-              {isAr ? 'النتائج المحققة' : 'Key Results'}
+              {study.isConcept !== false
+                ? (isAr ? 'مكونات النموذج الإبداعي' : 'Concept Breakdown')
+                : (isAr ? 'النتائج المحققة' : 'Key Results')}
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
               {study.results.map((r, i) => {
@@ -276,7 +281,11 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ study, onClose }) => {
               e.currentTarget.style.boxShadow = '0 4px 20px rgba(167,139,250,0.35)';
             }}
           >
-            <span>{isAr ? 'احصل على نتائج مماثلة لمشروعك ←' : 'Get Similar Results for Your Business →'}</span>
+            <span>
+              {study.isConcept !== false
+                ? (isAr ? 'اطلب فكرة إبداعية وتدقيقاً مجانياً لعلامتك ←' : 'Want a Concept for Your Brand? Get a Free Audit →')
+                : (isAr ? 'احصل على خطة نمو لمشروعك ←' : 'Get a Growth Plan for Your Brand →')}
+            </span>
           </a>
         </div>
       </div>
