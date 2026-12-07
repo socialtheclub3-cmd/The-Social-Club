@@ -32,8 +32,8 @@ const WhyUs: React.FC = () => {
             />
             <p className="text-[#1E1E1E]/60 dark:text-white/65 text-base leading-relaxed mt-5">
               {lang === 'ar'
-                ? 'ذا سوشيال كلوب صُممت برؤية مختلفة تماماً. نحن لسنا مجرد وكالة تكتفي بنشر بوستات على السوشيال ميديا — نحن شريك نمو متكامل يعمل جنباً إلى جنب مع فريقك.'
-                : 'The Social Club is built differently. We are not just a vanity social media agency — we are a full-stack growth partner committed to multiplying your revenue.'}
+                ? 'ذا سوشيال كلوب صُممت بطريقة مختلفة: لسنا مجرد فريق ينشر بوستات عشوائية، بل نربط السوشيال ميديا والموقع ومسارات العملاء في خطة واحدة واضحة.'
+                : 'The Social Club is built differently. We do not just post content for likes — we connect social media, websites, and lead funnels into one clear plan.'}
             </p>
           </AnimatedSection>
 
