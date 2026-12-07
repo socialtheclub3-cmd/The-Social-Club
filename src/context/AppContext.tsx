@@ -1,6 +1,9 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { getLangFromPath, getSwitchedPath } from '../utils/i18nRouting';
+import type { Language } from '../utils/i18nRouting';
 
-export type Language = 'en' | 'ar';
+export type { Language };
 export type Theme = 'light' | 'dark';
 export type Currency = 'USD' | 'SAR' | 'AED' | 'EGP';
 
@@ -21,17 +24,24 @@ interface AppContextType {
   currency: Currency;
   setCurrency: (c: Currency) => void;
   formatCurrency: (amountBaseUSD: number | 'Custom') => string;
-  t: (key: string) => any;
+  t: (key: string) => unknown;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [lang, setLangState] = useState<Language>(() => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
+  // Local state used only on /admin (public routes derive language strictly from URL)
+  const [adminLang, setAdminLang] = useState<Language>(() => {
     if (typeof window === 'undefined') return 'en';
     const saved = localStorage.getItem('tsc_lang');
     return saved === 'ar' || saved === 'en' ? saved : 'en';
   });
+
+  const lang: Language = isAdminRoute ? adminLang : getLangFromPath(location.pathname);
 
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window === 'undefined') return 'light';
@@ -49,8 +59,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     if (!localStorage.getItem('tsc_currency')) {
       fetch('https://ipapi.co/json/')
-        .then(res => res.json())
-        .then(data => {
+        .then((res) => res.json())
+        .then((data) => {
           if (data.country_code === 'SA') setCurrencyState('SAR');
           else if (data.country_code === 'AE') setCurrencyState('AED');
           else if (data.country_code === 'EG') setCurrencyState('EGP');
@@ -83,8 +93,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [theme]);
 
-  const setLang = (newLang: Language) => setLangState(newLang);
-  const toggleLang = () => setLangState((prev) => (prev === 'en' ? 'ar' : 'en'));
+  const setLang = (newLang: Language) => {
+    if (isAdminRoute) {
+      setAdminLang(newLang);
+      return;
+    }
+    if (newLang !== lang) {
+      navigate(getSwitchedPath(location.pathname, newLang, location.hash));
+    }
+  };
+
+  const toggleLang = () => {
+    setLang(lang === 'en' ? 'ar' : 'en');
+  };
 
   const setTheme = (newTheme: Theme) => setThemeState(newTheme);
   const toggleTheme = () => setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
@@ -96,17 +117,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const formatCurrency = (amountBaseUSD: number | 'Custom') => {
     if (amountBaseUSD === 'Custom') return lang === 'ar' ? 'مخصص' : 'Custom';
-    
+
     const rate = exchangeRates[currency];
     const converted = Math.round(amountBaseUSD * rate);
-    
+
     const formatters: Record<Currency, Intl.NumberFormat> = {
-      USD: new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }),
-      SAR: new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en-US', { style: 'currency', currency: 'SAR', maximumFractionDigits: 0 }),
-      AED: new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en-US', { style: 'currency', currency: 'AED', maximumFractionDigits: 0 }),
-      EGP: new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-US', { style: 'currency', currency: 'EGP', maximumFractionDigits: 0 }),
+      USD: new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0,
+      }),
+      SAR: new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en-US', {
+        style: 'currency',
+        currency: 'SAR',
+        maximumFractionDigits: 0,
+      }),
+      AED: new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en-US', {
+        style: 'currency',
+        currency: 'AED',
+        maximumFractionDigits: 0,
+      }),
+      EGP: new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-US', {
+        style: 'currency',
+        currency: 'EGP',
+        maximumFractionDigits: 0,
+      }),
     };
-    
+
     return formatters[currency].format(converted);
   };
 
