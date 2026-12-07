@@ -18,7 +18,8 @@ async function prerender() {
   const { render, prerenderRoutes } = await import(pathToFileURL(ssrEntry).href);
 
   for (const route of prerenderRoutes) {
-    const { html: rawHtml, head: helmetHead } = render(route);
+    const { html: rawHtml, head: helmetHead, lang } = render(route);
+    const isAr = lang === 'ar';
 
     // React 19 hoists <title>, <meta>, and <link> tags to the beginning of renderToString output
     const appStartIdx = rawHtml.indexOf('<div class="min-h-screen">');
@@ -29,15 +30,22 @@ async function prerender() {
       bodyHtml = rawHtml.slice(appStartIdx);
     }
 
-    const headTags = (helmetHead || hoistedHead).trim();
+    const headTags = (helmetHead || hoistedHead)
+      .trim()
+      .replace(/hrefLang=/g, 'hreflang=');
 
-    let pageHtml = template;
+    let pageHtml = template.replace(
+      /<html[^>]*>/i,
+      isAr ? '<html lang="ar" dir="rtl">' : '<html lang="en" dir="ltr">'
+    );
+
     if (headTags) {
       pageHtml = pageHtml
         .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
         .replace(/<link\s+rel="canonical"[^>]*>\s*/i, '')
+        .replace(/<link\s+rel="alternate"[^>]*>\s*/gi, '')
         .replace(/<meta\s+name="description"[\s\S]*?\/>\s*/i, '')
-        .replace(/<meta\s+property="og:(?:type|title|description|image|url)"[\s\S]*?\/>\s*/gi, '')
+        .replace(/<meta\s+property="og:(?:type|locale|title|description|image|url)"[\s\S]*?\/>\s*/gi, '')
         .replace(/<meta\s+name="twitter:(?:card|title|description|image|url)"[\s\S]*?\/>\s*/gi, '')
         .replace('</head>', `  ${headTags}\n</head>`);
     }
@@ -54,7 +62,7 @@ async function prerender() {
 
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, pageHtml, 'utf-8');
-    console.log(`[prerender] ${route} -> ${path.relative(rootDir, outPath)}`);
+    console.log(`[prerender] ${route} (${lang}) -> ${path.relative(rootDir, outPath)}`);
   }
 
   fs.rmSync(ssrDir, { recursive: true, force: true });
