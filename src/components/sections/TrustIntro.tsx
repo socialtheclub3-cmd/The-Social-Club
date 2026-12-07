@@ -1,6 +1,6 @@
 import React from 'react';
+import { Compass, FileBarChart2, CreditCard, Layers } from 'lucide-react';
 import AnimatedSection from '../ui/AnimatedSection';
-import AnimatedCounter from '../ui/AnimatedCounter';
 import { useApp } from '../../context/AppContext';
 import { translations } from '../../data/translations';
 
@@ -15,6 +15,13 @@ const TrustIntro: React.FC = () => {
     { label: th.leads, color: '#7ED6B7', bg: 'rgba(126,214,183,0.12)' },
   ];
 
+  const promises = [
+    { title: t.promise1Title, desc: t.promise1Desc, icon: Compass, color: '#A78BFA' },
+    { title: t.promise2Title, desc: t.promise2Desc, icon: FileBarChart2, color: '#FF8FB1' },
+    { title: t.promise3Title, desc: t.promise3Desc, icon: CreditCard, color: '#FFD166' },
+    { title: t.promise4Title, desc: t.promise4Desc, icon: Layers, color: '#7ED6B7' },
+  ];
+
   return (
     <section
       id="trust"
@@ -22,7 +29,7 @@ const TrustIntro: React.FC = () => {
       aria-label="Agency introduction"
     >
       <div className="container-custom">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left: Statement */}
           <AnimatedSection direction="left">
             <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#1E1E1E] mb-4">
@@ -33,7 +40,10 @@ const TrustIntro: React.FC = () => {
               <br />
               <span className="text-[#1E1E1E]">{t.highlight}</span>
             </h2>
-            <div className="flex gap-3 mt-8 flex-wrap">
+            <p className="text-base sm:text-lg text-white/85 leading-relaxed mb-8 max-w-xl">
+              {t.description}
+            </p>
+            <div className="flex gap-3 flex-wrap">
               {indicators.map((ind) => (
                 <div
                   key={ind.label}
@@ -52,32 +62,30 @@ const TrustIntro: React.FC = () => {
             </div>
           </AnimatedSection>
 
-          {/* Right: Paragraph & Stats */}
+          {/* Right: Four Promises */}
           <AnimatedSection direction="right" delay={150}>
-            <p className="text-lg text-white/80 leading-relaxed mb-8">
-              {t.description}
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {[
-                { val: t.stat1Value, lbl: t.stat1Label },
-                { val: t.stat2Value, lbl: t.stat2Label },
-                { val: t.stat3Value, lbl: t.stat3Label },
-                { val: t.stat4Value, lbl: t.stat4Label },
-              ].map((stat, idx) => (
-                <div key={idx} className="p-4 rounded-xl border border-white/10 bg-white/10 backdrop-blur-xs transition-transform duration-300 hover:-translate-y-1">
-                  <p className="text-2xl font-black text-[#1E1E1E] dark:text-white mb-1">
-                    <AnimatedCounter value={stat.val} duration={1.6} />
-                  </p>
-                  <p className="text-xs text-white/75 font-medium leading-snug">{stat.lbl}</p>
-                </div>
-              ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {promises.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="p-5 rounded-2xl border border-white/15 bg-white/10 backdrop-blur-xs transition-transform duration-300 hover:-translate-y-1 flex flex-col gap-3"
+                  >
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center"
+                      style={{ backgroundColor: `${item.color}28`, border: `1px solid ${item.color}55` }}
+                    >
+                      <Icon size={18} style={{ color: item.color }} />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-black text-white mb-1">{item.title}</h3>
+                      <p className="text-xs sm:text-sm text-white/80 leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-            {/* Audited data note */}
-            {t.sourceNote && (
-              <p className="text-[11px] text-white/50 mt-4 leading-relaxed italic">
-                {t.sourceNote}
-              </p>
-            )}
           </AnimatedSection>
         </div>
       </div>
