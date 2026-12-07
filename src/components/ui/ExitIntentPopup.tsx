@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X, ArrowRight, Zap, MessageCircle } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { goToFreeAuditForm } from '../../utils/contactHelper';
 
 const ExitIntentPopup: React.FC = () => {
   const { lang } = useApp();
@@ -212,7 +213,7 @@ const ExitIntentPopup: React.FC = () => {
               e.preventDefault();
               handleClose();
               setTimeout(() => {
-                document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+                goToFreeAuditForm();
               }, 300);
             }}
             style={{
