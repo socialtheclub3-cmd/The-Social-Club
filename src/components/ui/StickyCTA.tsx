@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
 import { ArrowRight, Sparkles, X } from 'lucide-react';
+import { goToFreeAuditForm } from '../../utils/contactHelper';
 
 const StickyCTA: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -28,7 +29,7 @@ const StickyCTA: React.FC = () => {
   }, [isDismissed]);
 
   const handleBooking = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    goToFreeAuditForm();
   };
 
   const handleDismiss = () => {
