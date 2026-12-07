@@ -7,6 +7,7 @@ import { blogService } from '../services/blogService';
 import type { BlogPost } from '../data/blogData';
 import SEO from '../components/SEO';
 import { goToFreeAuditForm } from '../utils/contactHelper';
+import { localizePath } from '../utils/i18nRouting';
 
 import { defaultBlogPosts } from '../services/blogService';
 
@@ -48,8 +49,12 @@ const Blog: React.FC = () => {
   return (
     <div className="pt-24 min-h-screen bg-[#FBF6EF] dark:bg-[#121212] transition-colors duration-300">
       <SEO
-        title="Blog & Insights"
-        description="Practical guides on social media, paid ads, websites, and lead funnels for growing brands in Egypt and MENA."
+        title={isAr ? 'المدونة والمقالات' : 'Blog & Insights'}
+        description={
+          isAr
+            ? 'أدلة عملية في السوشيال ميديا والإعلانات المدفوعة والمواقع ومسارات جلب العملاء للعلامات النامية في مصر والشرق الأوسط.'
+            : 'Practical guides on social media, paid ads, websites, and lead funnels for growing brands in Egypt and MENA.'
+        }
         url="/blog"
       />
       {/* Header */}
@@ -96,7 +101,7 @@ const Blog: React.FC = () => {
             {filteredPosts.map((post, i) => (
               <AnimatedSection key={post.id} delay={i * 100}>
                 <Link
-                  to={`/blog/${post.id}`}
+                  to={localizePath(`/blog/${post.id}`, lang)}
                   className="group block rounded-3xl overflow-hidden bg-white dark:bg-[#1C1C1C] border border-[#1E1E1E]/8 dark:border-white/10 card-lift h-full flex flex-col shadow-sm"
                 >
                   <div className="relative aspect-video overflow-hidden">
@@ -158,7 +163,7 @@ const Blog: React.FC = () => {
                   : 'Book a free 30-min growth audit to analyze your ad accounts, checkout flow, and uncover immediate scaling opportunities.'}
               </p>
               <a
-                href="/#contact"
+                href={`${localizePath('/', lang)}#contact`}
                 onClick={goToFreeAuditForm}
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-[#A78BFA] hover:bg-[#906fe7] text-[#1E1E1E] font-black text-sm transition-all hover:scale-105 shadow-lg shadow-[#A78BFA]/30"
               >
