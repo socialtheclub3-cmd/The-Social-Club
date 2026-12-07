@@ -4,13 +4,12 @@ import TrustIntro from '../components/sections/TrustIntro';
 import ClientLogos from '../components/sections/ClientLogos';
 import Services from '../components/sections/Services';
 import TheSystem from '../components/sections/TheSystem';
-import RoiCalculator from '../components/sections/RoiCalculator';
 import OurWork from '../components/sections/OurWork';
 import Process from '../components/sections/Process';
 import WhyUs from '../components/sections/WhyUs';
-import FeaturedProject from '../components/sections/FeaturedProject';
+import FoundingClients from '../components/sections/FoundingClients';
 import About from '../components/sections/About';
-import Testimonials from '../components/sections/Testimonials';
+import FreeAudit from '../components/sections/FreeAudit';
 import Pricing from '../components/sections/Pricing';
 import FAQ from '../components/sections/FAQ';
 import FinalCTA from '../components/sections/FinalCTA';
@@ -20,19 +19,18 @@ import SEO from '../components/SEO';
 const Home: React.FC = () => {
   return (
     <main>
-      <SEO title="Home" />
+      <SEO url="/" />
       <Hero />
       <ClientLogos />
       <TrustIntro />
       <Services />
       <TheSystem />
-      <RoiCalculator />
       <OurWork />
       <Process />
       <WhyUs />
-      <FeaturedProject />
+      <FoundingClients />
       <About />
-      <Testimonials />
+      <FreeAudit />
       <Pricing />
       <FAQ />
       <FinalCTA />
