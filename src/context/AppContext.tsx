@@ -28,16 +28,19 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLangState] = useState<Language>(() => {
+    if (typeof window === 'undefined') return 'en';
     const saved = localStorage.getItem('tsc_lang');
     return saved === 'ar' || saved === 'en' ? saved : 'en';
   });
 
   const [theme, setThemeState] = useState<Theme>(() => {
+    if (typeof window === 'undefined') return 'light';
     const saved = localStorage.getItem('tsc_theme');
     return saved === 'dark' || saved === 'light' ? saved : 'light';
   });
 
   const [currency, setCurrencyState] = useState<Currency>(() => {
+    if (typeof window === 'undefined') return 'USD';
     const saved = localStorage.getItem('tsc_currency') as Currency;
     return ['USD', 'SAR', 'AED', 'EGP'].includes(saved) ? saved : 'USD';
   });
