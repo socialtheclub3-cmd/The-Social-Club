@@ -9,6 +9,7 @@ export interface Lead {
   company?: string;
   email: string;
   phone?: string;
+  pageLink?: string;
   service: string;
   budget?: string;
   projectDetails: string;
@@ -121,7 +122,7 @@ export const leadsService = {
 
   exportToCSV: (leads: Lead[]): void => {
     if (leads.length === 0) return;
-    const headers = ['ID', 'Date', 'Status', 'Name', 'Company', 'Email', 'Phone', 'Service', 'Budget', 'Project Details', 'Preferred Date', 'Preferred Time'];
+    const headers = ['ID', 'Date', 'Status', 'Name', 'Company', 'Email', 'Phone', 'Page Link', 'Service', 'Budget', 'Project Details', 'Preferred Date', 'Preferred Time'];
     const rows = leads.map((l) => [
       l.id,
       new Date(l.createdAt).toLocaleString(),
@@ -130,6 +131,7 @@ export const leadsService = {
       `"${(l.company || '').replace(/"/g, '""')}"`,
       `"${(l.email || '').replace(/"/g, '""')}"`,
       `"${(l.phone || '').replace(/"/g, '""')}"`,
+      `"${(l.pageLink || '').replace(/"/g, '""')}"`,
       `"${(l.service || '').replace(/"/g, '""')}"`,
       `"${(l.budget || '').replace(/"/g, '""')}"`,
       `"${(l.projectDetails || '').replace(/"/g, '""')}"`,
