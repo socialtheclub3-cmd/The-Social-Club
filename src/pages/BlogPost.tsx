@@ -5,6 +5,7 @@ import { useApp } from '../context/AppContext';
 import { blogService } from '../services/blogService';
 import type { BlogPost as BlogPostType } from '../data/blogData';
 import AnimatedSection from '../components/ui/AnimatedSection';
+import SEO from '../components/SEO';
 
 import { defaultBlogPosts } from '../services/blogService';
 
@@ -39,6 +40,12 @@ const BlogPost: React.FC = () => {
 
   return (
     <div className="pt-24 min-h-screen bg-[#FBF6EF] dark:bg-[#121212] transition-colors duration-300">
+      <SEO
+        title={isAr ? post.titleAr : post.title}
+        description={isAr ? post.excerptAr : post.excerpt}
+        image={post.image}
+        url={`/blog/${post.id}`}
+      />
       <article className="pb-20">
         {/* Header Image & Meta */}
         <div className="container-custom">
@@ -106,18 +113,18 @@ const BlogPost: React.FC = () => {
       <section className="bg-brand-gradient py-16 text-center">
         <div className="container-custom max-w-2xl">
           <h2 className="text-2xl md:text-3xl font-black text-white mb-4">
-            {isAr ? 'هل أنت مستعد لتحقيق نتائج مشابهة؟' : 'Ready to achieve similar results?'}
+            {isAr ? 'تريد تطبيق هذه الأفكار على علامتك؟' : 'Want a free audit of your page?'}
           </h2>
           <p className="text-white/80 mb-8">
-            {isAr 
-              ? 'احجز مكالمة استكشافية مجانية لتقييم فرص نمو أعمالك.' 
-              : 'Book a free discovery call to evaluate your growth opportunities.'}
+            {isAr
+              ? 'أرسل لنا رابط إنستغرام أو موقعك، وخلال 48 ساعة نرسل لك 3 خطوات عملية سريعة.'
+              : "Send us your Instagram or website and we'll send you 3 quick wins within 48 hours."}
           </p>
-          <Link 
+          <Link
             to="/#contact"
             className="inline-block px-8 py-4 bg-white text-[#1E1E1E] font-black rounded-xl hover:scale-105 transition-transform"
           >
-            {isAr ? 'تواصل معنا' : 'Get in Touch'}
+            {isAr ? 'احصل على تدقيق مجاني ←' : 'Get My Free Audit →'}
           </Link>
         </div>
       </section>
