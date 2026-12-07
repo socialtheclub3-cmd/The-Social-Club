@@ -12,8 +12,9 @@ import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import NotFound from './pages/NotFound';
 import { blogPosts } from './data/blogData';
+import { getLangFromPath } from './utils/i18nRouting';
 
-export const prerenderRoutes: string[] = [
+const baseRoutes: string[] = [
   '/',
   '/blog',
   ...blogPosts.map((p) => `/blog/${p.id}`),
@@ -21,8 +22,14 @@ export const prerenderRoutes: string[] = [
   '/terms',
 ];
 
+export const prerenderRoutes: string[] = [
+  ...baseRoutes,
+  ...baseRoutes.map((r) => (r === '/' ? '/ar' : `/ar${r}`)),
+];
+
 export function render(url: string) {
   const helmetContext: { helmet?: HelmetServerState } = {};
+  const lang = getLangFromPath(url);
 
   const html = renderToString(
     <StaticRouter location={url}>
@@ -32,10 +39,15 @@ export function render(url: string) {
             <Navbar />
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/ar" element={<Home />} />
               <Route path="/blog" element={<Blog />} />
+              <Route path="/ar/blog" element={<Blog />} />
               <Route path="/blog/:id" element={<BlogPost />} />
+              <Route path="/ar/blog/:id" element={<BlogPost />} />
               <Route path="/privacy" element={<Privacy />} />
+              <Route path="/ar/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
+              <Route path="/ar/terms" element={<Terms />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <Footer />
@@ -54,5 +66,5 @@ export function render(url: string) {
     .filter(Boolean)
     .join('\n  ');
 
-  return { html, head };
+  return { html, head, lang };
 }
