@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import Button from '../components/ui/Button';
 import SEO from '../components/SEO';
+import { localizePath } from '../utils/i18nRouting';
 
 const NotFound: React.FC = () => {
   const { lang } = useApp();
@@ -13,7 +14,7 @@ const NotFound: React.FC = () => {
       className="min-h-screen bg-[#FBF6EF] dark:bg-[#121212] flex items-center justify-center overflow-hidden relative"
       dir={isAr ? 'rtl' : 'ltr'}
     >
-      <SEO title="404 - Page Not Found" />
+      <SEO title={isAr ? '404 - الصفحة غير موجودة' : '404 - Page Not Found'} noIndex />
       {/* Background decorative blobs */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div
@@ -74,10 +75,10 @@ const NotFound: React.FC = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button href="/" variant="primary" size="lg" id="not-found-home-btn">
+            <Button href={localizePath('/', lang)} variant="primary" size="lg" id="not-found-home-btn">
               {isAr ? 'العودة للرئيسية' : 'Back to Home'}
             </Button>
-            <Button href="/#contact" variant="ghost" size="lg" id="not-found-contact-btn">
+            <Button href={`${localizePath('/', lang)}#contact`} variant="ghost" size="lg" id="not-found-contact-btn">
               {isAr ? 'تواصل معنا' : 'Contact Us'}
             </Button>
           </div>
