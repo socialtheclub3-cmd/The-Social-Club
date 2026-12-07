@@ -6,6 +6,7 @@ import AnimatedSection from '../components/ui/AnimatedSection';
 import { blogService } from '../services/blogService';
 import type { BlogPost } from '../data/blogData';
 import SEO from '../components/SEO';
+import { goToFreeAuditForm } from '../utils/contactHelper';
 
 import { defaultBlogPosts } from '../services/blogService';
 
@@ -156,12 +157,13 @@ const Blog: React.FC = () => {
                   ? 'احجز مكالمة استكشاف وتدقيق مجانية مدتها 30 دقيقة لمراجعة حسابك الإعلاني وموقعك الحالي وتحديد فرص النمو المباشرة.'
                   : 'Book a free 30-min growth audit to analyze your ad accounts, checkout flow, and uncover immediate scaling opportunities.'}
               </p>
-              <Link
-                to="/#contact"
+              <a
+                href="/#contact"
+                onClick={goToFreeAuditForm}
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-[#A78BFA] hover:bg-[#906fe7] text-[#1E1E1E] font-black text-sm transition-all hover:scale-105 shadow-lg shadow-[#A78BFA]/30"
               >
-                <span>{isAr ? 'احجز مكالمة الاستكشاف المجانية ←' : 'Claim Your Free Audit →'}</span>
-              </Link>
+                <span>{isAr ? 'احصل على تدقيق مجاني لصفحتك ←' : 'Claim Your Free Audit →'}</span>
+              </a>
             </div>
           </div>
         </div>
