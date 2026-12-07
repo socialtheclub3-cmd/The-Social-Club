@@ -5,6 +5,7 @@ import SectionHeading from '../ui/SectionHeading';
 import TiltCard from '../ui/TiltCard';
 import { useApp } from '../../context/AppContext';
 import { translations } from '../../data/translations';
+import { goToFreeAuditForm } from '../../utils/contactHelper';
 
 const iconMap: Record<string, React.ReactNode> = {
   megaphone: <Megaphone size={24} />,
@@ -59,9 +60,7 @@ const Services: React.FC = () => {
   ];
 
   const handleScroll = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const target = document.querySelector('#contact');
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    goToFreeAuditForm(e);
   };
 
   return (
