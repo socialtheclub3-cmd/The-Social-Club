@@ -65,7 +65,7 @@ const FinalCTA: React.FC = () => {
               {t.ctaBtn}
             </Button>
             <a
-              href="mailto:hello@thesocialclubgrowth.com"
+              href="mailto:socialtheclub.3@gmail.com"
               className="text-sm font-bold text-white/60 hover:text-white transition-colors duration-200"
             >
               {t.emailUs}
