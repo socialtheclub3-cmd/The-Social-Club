@@ -7,44 +7,50 @@ interface SEOProps {
   description?: string;
   image?: string;
   url?: string;
+  noIndex?: boolean;
 }
 
-const SEO: React.FC<SEOProps> = ({ title, description, image, url }) => {
+const SITE_URL = 'https://thesocialclubgrowth.com';
+const DEFAULT_TITLE = 'The Social Club | Marketing Growth Agency in Egypt';
+const DEFAULT_DESC_EN =
+  'The Social Club is a marketing growth agency in Egypt. Social media, websites and lead funnels that help brands get seen, get leads and get booked.';
+const DEFAULT_DESC_AR =
+  'ذا سوشيال كلوب هي وكالة تسويق ونمو رقمي في مصر. نساعد العلامات التجارية على الانتشار وجلب العملاء وزيادة الحجوزات عبر السوشيال ميديا والمواقع ومسارات العملاء.';
+
+const SEO: React.FC<SEOProps> = ({ title, description, image, url = '/', noIndex = false }) => {
   const { lang } = useApp();
   const isAr = lang === 'ar';
 
-  const defaultTitle = 'The Social Club | Premium Digital Growth Agency';
-  const defaultDescription = isAr 
-    ? 'نحن ندمج التسويق، التكنولوجيا، والإبداع لمساعدة الشركات على بناء حضور رقمي أقوى وتحويل الانتباه إلى نمو ملموس.'
-    : 'We combine marketing, technology, and creativity to help businesses build a stronger digital presence and turn attention into measurable growth.';
-  const defaultImage = 'https://thesocialclubgrowth.com/og-image.jpg';
-  const siteUrl = 'https://thesocialclubgrowth.com';
+  const defaultDescription = isAr ? DEFAULT_DESC_AR : DEFAULT_DESC_EN;
+  const defaultImage = `${SITE_URL}/og-image.jpg`;
 
-  const seoTitle = title ? `${title} | The Social Club` : defaultTitle;
+  const seoTitle = title ? `${title} | The Social Club` : DEFAULT_TITLE;
   const seoDescription = description || defaultDescription;
   const seoImage = image || defaultImage;
-  const seoUrl = url ? `${siteUrl}${url}` : siteUrl;
+  const normalizedPath = url === '/' ? '/' : url.startsWith('/') ? url : `/${url}`;
+  const canonicalUrl = `${SITE_URL}${normalizedPath}`;
 
   return (
     <Helmet>
-      {/* Primary Meta Tags */}
       <title>{seoTitle}</title>
       <meta name="title" content={seoTitle} />
       <meta name="description" content={seoDescription} />
+      <link rel="canonical" href={canonicalUrl} />
+      {noIndex && <meta name="robots" content="noindex, nofollow" />}
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content="website" />
-      <meta property="og:url" content={seoUrl} />
+      <meta property="og:url" content={canonicalUrl} />
       <meta property="og:title" content={seoTitle} />
       <meta property="og:description" content={seoDescription} />
       <meta property="og:image" content={seoImage} />
 
       {/* Twitter */}
-      <meta property="twitter:card" content="summary_large_image" />
-      <meta property="twitter:url" content={seoUrl} />
-      <meta property="twitter:title" content={seoTitle} />
-      <meta property="twitter:description" content={seoDescription} />
-      <meta property="twitter:image" content={seoImage} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:url" content={canonicalUrl} />
+      <meta name="twitter:title" content={seoTitle} />
+      <meta name="twitter:description" content={seoDescription} />
+      <meta name="twitter:image" content={seoImage} />
     </Helmet>
   );
 };
