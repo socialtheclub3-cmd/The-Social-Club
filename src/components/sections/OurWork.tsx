@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, TrendingUp, Users, DollarSign, Target } from 'lucide-react';
+import { TrendingUp, Users, DollarSign, Target, Megaphone, Code2 } from 'lucide-react';
 import AnimatedSection from '../ui/AnimatedSection';
 import SectionHeading from '../ui/SectionHeading';
 import { useApp } from '../../context/AppContext';
@@ -16,9 +16,34 @@ const ICON_MAP: Record<ResultIconKey, React.ElementType> = {
   Target,
 };
 
-function toModalCaseStudy(cs: StorableCaseStudy): CaseStudy {
+const SERVICE_COLOR_PALETTE = ['#FF8FB1', '#7ED6B7', '#FFD166'];
+const SERVICE_ICON_PALETTE = [Megaphone, Target, Code2];
+
+function getFlatServiceColor(cs: StorableCaseStudy, index: number): string {
+  const cat = `${cs.category} ${cs.industry}`.toLowerCase();
+  if (cat.includes('social') || cat.includes('café') || cat.includes('cafe') || cat.includes('marketing')) {
+    return '#FF8FB1'; // Pink = Digital Marketing
+  }
+  if (cat.includes('funnel') || cat.includes('lead') || cat.includes('clinic')) {
+    return '#7ED6B7'; // Mint = Lead Generation
+  }
+  if (cat.includes('web') || cat.includes('store') || cat.includes('e-commerce') || cat.includes('full stack')) {
+    return '#FFD166'; // Yellow = Web Development
+  }
+  return SERVICE_COLOR_PALETTE[index % SERVICE_COLOR_PALETTE.length];
+}
+
+function getServiceVisualIcon(color: string, index: number): React.ElementType {
+  if (color === '#FF8FB1') return Megaphone;
+  if (color === '#7ED6B7') return Target;
+  if (color === '#FFD166') return Code2;
+  return SERVICE_ICON_PALETTE[index % SERVICE_ICON_PALETTE.length];
+}
+
+function toModalCaseStudy(cs: StorableCaseStudy, flatColor: string): CaseStudy {
   return {
     ...cs,
+    gradient: flatColor,
     results: cs.results.map((r) => ({
       ...r,
       icon: ICON_MAP[r.icon] ?? TrendingUp,
@@ -40,12 +65,15 @@ const OurWork: React.FC = () => {
     return () => unsub();
   }, []);
 
-  const projectItems = caseStudies.map((cs) => {
+  const projectItems = caseStudies.map((cs, index) => {
     const isConcept = cs.isConcept !== false;
+    const flatColor = getFlatServiceColor(cs, index);
     return {
       ...cs,
       isConcept,
-      badgeLabel: isConcept ? (isAr ? 'نموذج إبداعي · CONCEPT' : 'CONCEPT') : (isAr ? 'مشروع عميل' : 'CLIENT WORK'),
+      flatColor,
+      VisualIcon: getServiceVisualIcon(flatColor, index),
+      badgeLabel: isConcept ? 'CONCEPT' : isAr ? 'مشروع عميل' : 'CLIENT WORK',
       businessType: isAr ? cs.categoryAr : cs.category,
       description: isAr
         ? cs.descriptionAr || cs.challengeAr.slice(0, 110) + '…'
@@ -53,7 +81,6 @@ const OurWork: React.FC = () => {
       whatWeMade: isAr
         ? cs.deliverableSummaryAr || cs.deliverablesAr.slice(0, 3).join(' · ')
         : cs.deliverableSummary || cs.deliverables.slice(0, 3).join(' · '),
-      tags: isAr ? (cs.tagsAr?.filter(Boolean) ?? []) : (cs.tags?.filter(Boolean) ?? []),
     };
   });
 
@@ -61,11 +88,11 @@ const OurWork: React.FC = () => {
     <>
       <section
         id="work"
-        className="section-padding bg-[#FBF6EF] dark:bg-[#121212] overflow-hidden transition-colors duration-300"
+        className="section-padding bg-[#FAF4EC] dark:bg-[#1E1E1E] overflow-hidden transition-colors duration-300"
         aria-label="Concept work and portfolio"
       >
         <div className="container-custom">
-          <div className="mb-14 max-w-3xl">
+          <div className="mb-12 max-w-3xl">
             <AnimatedSection>
               <SectionHeading
                 eyebrow={t.badge}
@@ -77,87 +104,103 @@ const OurWork: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projectItems.map((project, i) => (
-              <AnimatedSection key={project.id} delay={i * 100}>
-                <article className="group rounded-3xl overflow-hidden bg-white dark:bg-[#1C1C1C] border border-[#1E1E1E]/8 dark:border-white/10 card-lift flex flex-col h-full shadow-sm">
-                  {/* Visual */}
-                  <div className="relative aspect-[4/3] overflow-hidden" style={{ background: project.gradient }}>
-                    <div className="absolute inset-6 bottom-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center p-4">
+            {projectItems.map((project, i) => {
+              const Icon = project.VisualIcon;
+              return (
+                <AnimatedSection key={project.id} delay={i * 80}>
+                  <article className="group rounded-3xl overflow-hidden bg-[#FBE3E0] dark:bg-[#1E1E1E] border border-[#1E1E1E]/10 dark:border-[#FAF4EC]/12 card-lift flex flex-col h-full">
+                    {/* Flat solid colour block in service colour — NO gradient, NO repeated title */}
+                    <div
+                      className="relative aspect-[16/10] flex items-center justify-center p-6"
+                      style={{ backgroundColor: project.flatColor }}
+                    >
                       {project.logo ? (
-                        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-white shadow-xl shadow-black/10 flex items-center justify-center p-2">
-                          <img src={project.logo} alt={isAr ? project.nameAr : project.name} className="w-full h-full object-contain" />
+                        <div className="w-20 h-20 rounded-2xl overflow-hidden bg-[#FAF4EC] flex items-center justify-center p-2">
+                          <img
+                            src={project.logo}
+                            alt={isAr ? project.nameAr : project.name}
+                            className="w-full h-full object-contain"
+                          />
                         </div>
                       ) : (
-                        <div className="text-center">
-                          <p className="text-white font-black text-xl leading-tight">
-                            {isAr ? project.nameAr : project.name}
+                        <div className="w-16 h-16 rounded-2xl bg-[#FAF4EC] text-[#1E1E1E] flex items-center justify-center">
+                          <Icon size={28} strokeWidth={2.2} />
+                        </div>
+                      )}
+
+                      {/* CONCEPT tag: charcoal pill, cream text */}
+                      <span
+                        className={`absolute top-4 ${
+                          isAr ? 'right-4' : 'left-4'
+                        } bg-[#1E1E1E] text-[#FAF4EC] font-label text-[11px] px-3.5 py-1.5 rounded-full`}
+                      >
+                        {project.badgeLabel}
+                      </span>
+                    </div>
+
+                    {/* Card Info */}
+                    <div className="p-6 flex flex-col flex-1">
+                      {/* Category label coloured by service */}
+                      <div className="mb-3">
+                        <span
+                          style={{ backgroundColor: project.flatColor }}
+                          className="inline-block rounded-full px-3 py-1 text-[11px] font-semibold text-[#1E1E1E]"
+                        >
+                          {project.businessType}
+                        </span>
+                      </div>
+
+                      <h3 className="font-heading text-xl font-bold text-[#1E1E1E] dark:text-[#FAF4EC] mb-2">
+                        {isAr ? project.nameAr : project.name}
+                      </h3>
+
+                      <p className="text-[15px] leading-[24px] text-[#1E1E1E]/85 dark:text-[#FAF4EC]/85 flex-1 mb-4">
+                        {project.description}
+                      </p>
+
+                      {project.whatWeMade && (
+                        <div className="px-4 py-3 rounded-2xl bg-[#FAF4EC] dark:bg-[#1E1E1E] border border-[#1E1E1E]/10 dark:border-[#FAF4EC]/15 mb-5">
+                          <p className="font-label text-[10px] text-[#1E1E1E] dark:text-[#A78BFA] mb-1">
+                            {isAr ? 'ما صممناه' : 'WHAT WE MADE'}
                           </p>
-                          <p className="text-white/85 text-xs font-semibold mt-1.5">
-                            {project.businessType}
+                          <p className="text-xs font-medium text-[#1E1E1E] dark:text-[#FAF4EC]">
+                            {project.whatWeMade}
                           </p>
                         </div>
                       )}
-                    </div>
 
-                    {/* Clear CONCEPT label on image */}
-                    <span
-                      className={`absolute top-4 ${isAr ? 'right-4' : 'left-4'} bg-[#1E1E1E]/80 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full z-10 border border-white/15`}
-                    >
-                      {project.badgeLabel}
-                    </span>
-                  </div>
-
-                  {/* Card Info */}
-                  <div className="p-6 flex flex-col flex-1">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#A78BFA] mb-2">
-                      {project.businessType}
-                    </p>
-
-                    <h3 className="text-lg font-black text-[#1E1E1E] dark:text-white mb-2">
-                      {isAr ? project.nameAr : project.name}
-                    </h3>
-
-                    <p className="text-sm text-[#1E1E1E]/70 dark:text-white/70 leading-relaxed flex-1 mb-4">
-                      {project.description}
-                    </p>
-
-                    {/* What we made */}
-                    {project.whatWeMade && (
-                      <div className="px-3.5 py-2.5 rounded-xl bg-[#FBF6EF] dark:bg-[#262626] border border-[#1E1E1E]/8 dark:border-white/10 mb-5">
-                        <p className="text-[10px] font-black uppercase tracking-wider text-[#1E1E1E]/45 dark:text-white/45 mb-0.5">
-                          {isAr ? 'ما صممناه' : 'What we made'}
-                        </p>
-                        <p className="text-xs font-bold text-[#1E1E1E]/80 dark:text-white/85">
-                          {project.whatWeMade}
-                        </p>
+                      {/* Pill button with ONE arrow only */}
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() => setActiveStudy(toModalCaseStudy(project, project.flatColor))}
+                          className="inline-flex items-center justify-center px-5 py-2.5 rounded-full font-label bg-[#1E1E1E] text-[#FAF4EC] hover:bg-[#A78BFA] hover:text-[#1E1E1E] dark:bg-[#A78BFA] dark:text-[#1E1E1E] dark:hover:bg-[#FAF4EC] transition-colors cursor-pointer"
+                          aria-label={`${t.viewProject} ${isAr ? project.nameAr : project.name}`}
+                        >
+                          {project.isConcept
+                            ? t.viewProject
+                            : isAr
+                            ? 'اقرأ دراسة الحالة ←'
+                            : 'View Case Study →'}
+                        </button>
                       </div>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveStudy(toModalCaseStudy(project))}
-                      className="inline-flex items-center gap-2 text-sm font-bold text-[#1E1E1E] dark:text-white hover:text-[#A78BFA] transition-all duration-200 group-hover:gap-3 cursor-pointer bg-transparent border-none p-0"
-                      aria-label={`${t.viewProject} ${isAr ? project.nameAr : project.name}`}
-                    >
-                      <span>{project.isConcept ? t.viewProject : (isAr ? 'اقرأ دراسة الحالة ←' : 'View Case Study →')}</span>
-                      <ArrowRight size={15} className={isAr ? 'rotate-180' : ''} />
-                    </button>
-                  </div>
-                </article>
-              </AnimatedSection>
-            ))}
+                    </div>
+                  </article>
+                </AnimatedSection>
+              );
+            })}
           </div>
 
-          {/* Link under the section */}
-          <AnimatedSection delay={200} className="mt-12 text-center">
+          {/* Link under the section (no extra empty whitespace below) */}
+          <div className="mt-10 text-center">
             <a
               href="#contact"
               onClick={goToFreeAuditForm}
-              className="inline-flex items-center gap-2 text-sm sm:text-base font-black text-[#1E1E1E] dark:text-white hover:text-[#A78BFA] transition-colors"
+              className="inline-flex items-center justify-center text-sm sm:text-base font-semibold text-[#1E1E1E] dark:text-[#FAF4EC] underline underline-offset-4 hover:text-[#1E1E1E]/75 dark:hover:text-[#A78BFA] transition-colors"
             >
-              <span>{t.viewAllBtn}</span>
+              {t.viewAllBtn}
             </a>
-          </AnimatedSection>
+          </div>
         </div>
       </section>
 
