@@ -54,11 +54,7 @@ const Footer: React.FC = () => {
     { label: lang === 'ar' ? 'تواصل معنا' : 'Contact', href: `${homePath}#contact` },
   ];
 
-  const footerServices = [
-    ts.s1Title,
-    ts.s2Title,
-    ts.s3Title,
-  ];
+  const footerServices = [ts.s1Title, ts.s2Title, ts.s3Title];
 
   const handleScroll = (href: string) => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -75,23 +71,26 @@ const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="brand-gradient-bg text-white border-t border-white/10" role="contentinfo">
+    <footer
+      className="bg-[#FBE3E0] dark:bg-[#1E1E1E] text-[#1E1E1E] dark:text-[#FAF4EC] border-t border-[#1E1E1E]/10 dark:border-[#FAF4EC]/12 transition-colors duration-300"
+      role="contentinfo"
+    >
       {/* Main Footer */}
       <div className="container-custom py-16 lg:py-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* Brand Column */}
           <div className="sm:col-span-2 lg:col-span-1 flex flex-col gap-5">
-            <Logo variant="light" />
-            <p className="text-white/60 text-sm leading-relaxed max-w-xs">
+            <Logo />
+            <p className="text-[#1E1E1E]/85 dark:text-[#FAF4EC]/85 text-[15px] leading-[24px] max-w-xs">
               {t.desc}
             </p>
-            {/* Social Icons */}
+            {/* Social Icons in Charcoal */}
             <div className="flex items-center gap-3">
               <a
                 href="https://instagram.com/the_socialclub.3"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#A78BFA] flex items-center justify-center transition-colors duration-200"
+                className="w-10 h-10 rounded-full bg-[#1E1E1E] text-[#FAF4EC] hover:bg-[#A78BFA] hover:text-[#1E1E1E] dark:bg-[#FAF4EC] dark:text-[#1E1E1E] dark:hover:bg-[#A78BFA] flex items-center justify-center transition-colors duration-200"
                 aria-label="Instagram"
               >
                 <InstagramIcon />
@@ -100,7 +99,7 @@ const Footer: React.FC = () => {
                 href="https://www.tiktok.com/@thesocialclub.3"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#A78BFA] flex items-center justify-center transition-colors duration-200"
+                className="w-10 h-10 rounded-full bg-[#1E1E1E] text-[#FAF4EC] hover:bg-[#A78BFA] hover:text-[#1E1E1E] dark:bg-[#FAF4EC] dark:text-[#1E1E1E] dark:hover:bg-[#A78BFA] flex items-center justify-center transition-colors duration-200"
                 aria-label="TikTok"
               >
                 <TiktokIcon />
@@ -109,7 +108,7 @@ const Footer: React.FC = () => {
                 href="https://www.facebook.com/share/1FC5LeU7fu/?mibextid=wwXIfr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#A78BFA] flex items-center justify-center transition-colors duration-200"
+                className="w-10 h-10 rounded-full bg-[#1E1E1E] text-[#FAF4EC] hover:bg-[#A78BFA] hover:text-[#1E1E1E] dark:bg-[#FAF4EC] dark:text-[#1E1E1E] dark:hover:bg-[#A78BFA] flex items-center justify-center transition-colors duration-200"
                 aria-label="Facebook"
               >
                 <FacebookIcon />
@@ -119,7 +118,7 @@ const Footer: React.FC = () => {
 
           {/* Navigation */}
           <div>
-            <h3 className="text-xs font-black uppercase tracking-[0.18em] text-white/40 mb-5">
+            <h3 className="font-label text-[#1E1E1E] dark:text-[#A78BFA] mb-5">
               {t.navTitle}
             </h3>
             <ul className="flex flex-col gap-3">
@@ -128,7 +127,7 @@ const Footer: React.FC = () => {
                   <a
                     href={item.href}
                     onClick={handleScroll(item.href)}
-                    className="text-sm text-white/70 hover:text-[#A78BFA] transition-colors duration-200"
+                    className="text-[15px] text-[#1E1E1E]/85 dark:text-[#FAF4EC]/85 hover:underline underline-offset-4 transition-colors duration-200"
                   >
                     {item.label}
                   </a>
@@ -139,7 +138,7 @@ const Footer: React.FC = () => {
 
           {/* Services */}
           <div>
-            <h3 className="text-xs font-black uppercase tracking-[0.18em] text-white/40 mb-5">
+            <h3 className="font-label text-[#1E1E1E] dark:text-[#A78BFA] mb-5">
               {t.servicesTitle}
             </h3>
             <ul className="flex flex-col gap-3">
@@ -148,7 +147,7 @@ const Footer: React.FC = () => {
                   <a
                     href={`${homePath}#services`}
                     onClick={handleScroll(`${homePath}#services`)}
-                    className="text-sm text-white/70 hover:text-[#A78BFA] transition-colors duration-200"
+                    className="text-[15px] text-[#1E1E1E]/85 dark:text-[#FAF4EC]/85 hover:underline underline-offset-4 transition-colors duration-200"
                   >
                     {service}
                   </a>
@@ -159,7 +158,7 @@ const Footer: React.FC = () => {
 
           {/* Contact */}
           <div>
-            <h3 className="text-xs font-black uppercase tracking-[0.18em] text-white/40 mb-5">
+            <h3 className="font-label text-[#1E1E1E] dark:text-[#A78BFA] mb-5">
               {t.contactTitle}
             </h3>
             <ul className="flex flex-col gap-4">
@@ -167,16 +166,16 @@ const Footer: React.FC = () => {
                 <a
                   href="mailto:socialtheclub.3@gmail.com"
                   onClick={handleEmailClick}
-                  className="flex items-center gap-3 text-sm text-white/70 hover:text-[#A78BFA] transition-colors duration-200 group cursor-pointer"
+                  className="flex items-center gap-3 text-[15px] text-[#1E1E1E] dark:text-[#FAF4EC] hover:underline underline-offset-4 transition-colors duration-200 group cursor-pointer"
                 >
-                  <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center group-hover:bg-[#A78BFA] transition-colors duration-200">
+                  <span className="w-9 h-9 rounded-full bg-[#1E1E1E] text-[#FAF4EC] dark:bg-[#FAF4EC] dark:text-[#1E1E1E] flex items-center justify-center flex-shrink-0">
                     <Mail size={14} />
                   </span>
-                  <span>
+                  <span className="break-all">
                     socialtheclub.3@gmail.com
                     {copiedEmail && (
-                      <span className="ml-2 rtl:ml-0 rtl:mr-2 text-[10px] text-white font-bold bg-[#A78BFA] px-2 py-0.5 rounded-full">
-                        {lang === 'ar' ? 'تم النسخ!' : 'Copied!'}
+                      <span className="ms-2 text-[11px] font-semibold bg-[#A78BFA] text-[#1E1E1E] px-2.5 py-0.5 rounded-full">
+                        {lang === 'ar' ? 'تم النسخ' : 'Copied'}
                       </span>
                     )}
                   </span>
@@ -187,12 +186,12 @@ const Footer: React.FC = () => {
                   href="https://wa.me/201043971900"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-sm text-white/70 hover:text-[#A78BFA] transition-colors duration-200 group"
+                  className="flex items-center gap-3 text-[15px] text-[#1E1E1E] dark:text-[#FAF4EC] hover:underline underline-offset-4 transition-colors duration-200 group"
                 >
-                  <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center group-hover:bg-[#A78BFA] transition-colors duration-200">
+                  <span className="w-9 h-9 rounded-full bg-[#1E1E1E] text-[#FAF4EC] dark:bg-[#FAF4EC] dark:text-[#1E1E1E] flex items-center justify-center flex-shrink-0">
                     <MessageCircle size={14} />
                   </span>
-                  {t.whatsapp}
+                  <span>{t.whatsapp}</span>
                 </a>
               </li>
             </ul>
@@ -200,24 +199,24 @@ const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-white/10">
+      {/* Bottom Bar with thin charcoal/10% hairline */}
+      <div className="border-t border-[#1E1E1E]/10 dark:border-[#FAF4EC]/12">
         <div className="container-custom py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-xs text-white/40">
+            <p className="text-xs text-[#1E1E1E]/85 dark:text-[#FAF4EC]/85">
               {t.copyright}
             </p>
-            <div className="flex items-center gap-3 px-3 border-l border-white/10 rtl:border-r rtl:border-l-0">
-              <Link to={privacyPath} className="text-xs text-white/40 hover:text-white transition-colors">
+            <div className="flex items-center gap-3 px-3 border-s border-[#1E1E1E]/15 dark:border-[#FAF4EC]/15">
+              <Link to={privacyPath} className="text-xs text-[#1E1E1E]/85 dark:text-[#FAF4EC]/85 hover:underline">
                 {lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}
               </Link>
-              <span className="text-white/20">•</span>
-              <Link to={termsPath} className="text-xs text-white/40 hover:text-white transition-colors">
+              <span className="text-[#1E1E1E]/40 dark:text-[#FAF4EC]/40">·</span>
+              <Link to={termsPath} className="text-xs text-[#1E1E1E]/85 dark:text-[#FAF4EC]/85 hover:underline">
                 {lang === 'ar' ? 'شروط الاستخدام' : 'Terms of Service'}
               </Link>
             </div>
           </div>
-          <p className="text-xs text-white/40">
+          <p className="text-xs font-medium text-[#1E1E1E]/85 dark:text-[#FAF4EC]/85">
             {t.tagline}
           </p>
         </div>
