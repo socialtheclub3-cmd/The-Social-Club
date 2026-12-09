@@ -1,5 +1,5 @@
 import React from 'react';
-import Hero from '../components/sections/Hero';
+import ClubDoorHero from '../components/ClubDoorHero';
 import TrustIntro from '../components/sections/TrustIntro';
 import ClientLogos from '../components/sections/ClientLogos';
 import Services from '../components/sections/Services';
@@ -19,7 +19,7 @@ const Home: React.FC = () => {
   return (
     <main>
       <SEO url="/" />
-      <Hero />
+      <ClubDoorHero />
       <ClientLogos />
       <TrustIntro />
       <Services />
