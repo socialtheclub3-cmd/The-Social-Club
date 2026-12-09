@@ -75,7 +75,7 @@ const Navbar: React.FC = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`site-header fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
             ? 'bg-[#FAF4EC] dark:bg-[#1E1E1E] border-b border-[#1E1E1E]/10 dark:border-[#FAF4EC]/12 py-3'
             : 'bg-[#FAF4EC]/95 dark:bg-[#1E1E1E]/95 py-4'
@@ -90,7 +90,7 @@ const Navbar: React.FC = () => {
               e.preventDefault();
               handleNavClick(`${homePath}#home`, false);
             }}
-            className="flex-shrink-0 focus-visible:outline-none"
+            className="site-header__logo flex-shrink-0 focus-visible:outline-none"
             aria-label={isAr ? 'The Social Club — الرئيسية' : 'The Social Club — Home'}
           >
             <Logo className="h-10 sm:h-12" />
