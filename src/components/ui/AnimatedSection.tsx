@@ -8,6 +8,10 @@ interface AnimatedSectionProps {
   direction?: 'up' | 'left' | 'right' | 'none';
 }
 
+/**
+ * Content is always visible by default (opacity: 1) so nothing is ever invisible
+ * on initial load, slow scroll, or SSR/prerender. Animates subtle transform only.
+ */
 const AnimatedSection: React.FC<AnimatedSectionProps> = ({
   children,
   className = '',
@@ -19,10 +23,14 @@ const AnimatedSection: React.FC<AnimatedSectionProps> = ({
   const getTransform = () => {
     if (!isVisible) {
       switch (direction) {
-        case 'up': return 'translateY(40px)';
-        case 'left': return 'translateX(-40px)';
-        case 'right': return 'translateX(40px)';
-        default: return 'none';
+        case 'up':
+          return 'translateY(14px)';
+        case 'left':
+          return 'translateX(-14px)';
+        case 'right':
+          return 'translateX(14px)';
+        default:
+          return 'none';
       }
     }
     return 'translate(0, 0)';
@@ -33,9 +41,8 @@ const AnimatedSection: React.FC<AnimatedSectionProps> = ({
       ref={ref}
       className={className}
       style={{
-        opacity: isVisible ? 1 : 0,
         transform: getTransform(),
-        transition: `opacity 0.7s ease ${delay}ms, transform 0.7s ease ${delay}ms`,
+        transition: `transform 0.55s ease ${delay}ms`,
       }}
     >
       {children}
