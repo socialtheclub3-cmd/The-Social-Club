@@ -14,36 +14,36 @@ const Privacy: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F8F4EE] dark:bg-[#121212] pt-24 pb-16 text-[#1E1E1E] dark:text-white transition-colors duration-300">
+    <div className="min-h-screen bg-[#FAF4EC] dark:bg-[#1E1E1E] pt-28 pb-16 text-[#1E1E1E] dark:text-[#FAF4EC] transition-colors duration-300">
       <SEO
         title={isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}
         description={
           isAr
-            ? 'سياسة الخصوصية لوكالة ذا سوشيال كلوب في مصر.'
+            ? 'سياسة الخصوصية لوكالة The Social Club في مصر.'
             : 'Privacy Policy for The Social Club'
         }
         url="/privacy"
       />
       <div className="container-custom max-w-4xl mx-auto">
         <div className="mb-8">
-          <Link to={localizePath('/', lang)} className="text-[#A78BFA] font-bold hover:underline">
-            {isAr ? '← العودة للرئيسية' : '← Back to Home'}
+          <Link to={localizePath('/', lang)} className="text-sm font-semibold text-[#1E1E1E] dark:text-[#A78BFA] underline underline-offset-4">
+            {isAr ? '→ العودة للرئيسية' : '← Back to Home'}
           </Link>
         </div>
-        
-        <div className="flex items-center gap-4 mb-12">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#A78BFA] to-[#FF8FB1] flex items-center justify-center text-white shadow-lg">
-            <Shield size={32} />
+
+        <div className="flex items-center gap-4 mb-10">
+          <div className="w-14 h-14 rounded-2xl bg-[#A78BFA] text-[#1E1E1E] flex items-center justify-center flex-shrink-0">
+            <Shield size={28} />
           </div>
-          <h1 className="text-4xl md:text-5xl font-black">
+          <h1 className="font-heading text-[32px] leading-[36px] md:text-[48px] md:leading-[52px] font-bold">
             {isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}
           </h1>
         </div>
 
-        <div className="bg-white dark:bg-[#1A1A1A] p-8 md:p-12 rounded-[2rem] shadow-xl border border-[#1E1E1E]/5 dark:border-white/5 space-y-8 text-sm md:text-base leading-relaxed">
+        <div className="bg-[#FBE3E0] dark:bg-[#1E1E1E] p-8 md:p-12 rounded-3xl border border-[#1E1E1E]/12 dark:border-[#FAF4EC]/15 space-y-8 text-[15px] md:text-[16px] leading-[26px]">
           {isAr ? (
             <>
-              <p className="font-bold text-[#A78BFA]">آخر تحديث: {new Date().toLocaleDateString('ar-EG')}</p>
+              <p className="font-semibold text-[#1E1E1E] dark:text-[#A78BFA]">آخر تحديث: {new Date().toLocaleDateString('ar-EG')}</p>
               <section>
                 <h2 className="text-2xl font-black mb-4">1. مقدمة</h2>
                 <p>نحن في "The Social Club" نلتزم بحماية خصوصيتك وبياناتك الشخصية. توضح هذه السياسة كيف نقوم بجمع واستخدام وحماية معلوماتك عند استخدام موقعنا وخدماتنا.</p>
@@ -73,12 +73,12 @@ const Privacy: React.FC = () => {
               <section>
                 <h2 className="text-2xl font-black mb-4">5. تواصل معنا</h2>
                 <p>إذا كانت لديك أي أسئلة حول سياسة الخصوصية أو ترغب في تعديل أو حذف بياناتك، تواصل معنا عبر: <br/>
-                <a href="mailto:socialtheclub.3@gmail.com" className="text-[#A78BFA] font-bold">socialtheclub.3@gmail.com</a></p>
+                <a href="mailto:socialtheclub.3@gmail.com" className="text-[#1E1E1E] dark:text-[#A78BFA] font-semibold underline">socialtheclub.3@gmail.com</a></p>
               </section>
             </>
           ) : (
             <>
-              <p className="font-bold text-[#A78BFA]">Last Updated: {new Date().toLocaleDateString('en-US')}</p>
+              <p className="font-semibold text-[#1E1E1E] dark:text-[#A78BFA]">Last Updated: {new Date().toLocaleDateString('en-US')}</p>
               <section>
                 <h2 className="text-2xl font-black mb-4">1. Introduction</h2>
                 <p>At "The Social Club", we are committed to protecting your privacy and personal data. This policy explains how we collect, use, and protect your information when you interact with our website and services.</p>
@@ -108,7 +108,7 @@ const Privacy: React.FC = () => {
               <section>
                 <h2 className="text-2xl font-black mb-4">5. Contact Us</h2>
                 <p>If you have any questions or wish to request data updates/deletion, please contact us at: <br/>
-                <a href="mailto:socialtheclub.3@gmail.com" className="text-[#A78BFA] font-bold">socialtheclub.3@gmail.com</a></p>
+                <a href="mailto:socialtheclub.3@gmail.com" className="text-[#1E1E1E] dark:text-[#A78BFA] font-semibold underline">socialtheclub.3@gmail.com</a></p>
               </section>
             </>
           )}
