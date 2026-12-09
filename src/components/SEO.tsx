@@ -13,23 +13,22 @@ interface SEOProps {
 }
 
 const DEFAULT_TITLE_EN = 'The Social Club | Marketing Growth Agency in Egypt';
-const DEFAULT_TITLE_AR = 'ذا سوشيال كلوب | وكالة تسويق ونمو رقمي في مصر';
+const DEFAULT_TITLE_AR = 'The Social Club | وكالة تسويق ونمو رقمي في مصر';
 
 const DEFAULT_DESC_EN =
   'The Social Club is a marketing growth agency in Egypt. Social media, websites and lead funnels that help brands get seen, get leads and get booked.';
 const DEFAULT_DESC_AR =
-  'ذا سوشيال كلوب وكالة تسويق ونمو رقمي في مصر. سوشيال ميديا ومواقع وأنظمة جلب عملاء تساعد علامتك التجارية على الانتشار وجلب العملاء والحجوزات.';
+  'The Social Club وكالة تسويق ونمو رقمي في مصر. Social Media ومواقع وأنظمة Lead Generation تساعد علامتك التجارية على الانتشار وجلب Leads والحجوزات.';
 
 const SEO: React.FC<SEOProps> = ({ title, description, image, url = '/', noIndex = false }) => {
   const { lang } = useApp();
   const isAr = lang === 'ar';
 
-  const brandSuffix = isAr ? 'ذا سوشيال كلوب' : 'The Social Club';
   const defaultTitle = isAr ? DEFAULT_TITLE_AR : DEFAULT_TITLE_EN;
   const defaultDescription = isAr ? DEFAULT_DESC_AR : DEFAULT_DESC_EN;
   const defaultImage = `${SITE_URL}/og-image.jpg`;
 
-  const seoTitle = title ? `${title} | ${brandSuffix}` : defaultTitle;
+  const seoTitle = title ? `${title} | The Social Club` : defaultTitle;
   const seoDescription = description || defaultDescription;
   const seoImage = image || defaultImage;
 
