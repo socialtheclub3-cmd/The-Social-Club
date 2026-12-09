@@ -3,8 +3,6 @@ import {
   CheckCircle,
   Mail,
   MessageCircle,
-  ArrowRight,
-  ArrowLeft,
   Briefcase,
   Code,
   Megaphone,
@@ -60,9 +58,7 @@ const initialForm: FormData = {
 const isValidUrlOrHandle = (value: string): boolean => {
   const trimmed = value.trim();
   if (!trimmed) return false;
-  // Accepts @handle (e.g. @the_socialclub.3)
   if (/^@[a-zA-Z0-9._-]{1,60}$/.test(trimmed)) return true;
-  // Accepts full URLs or domain paths (e.g. https://..., instagram.com/brand, brand.com)
   if (/^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/\S*)?$/i.test(trimmed)) return true;
   return false;
 };
@@ -81,7 +77,6 @@ const Contact: React.FC = () => {
 
   const isFreeAudit = form.services.length === 1 && form.services[0] === 'free-audit';
 
-  // Pre-select Free Audit when triggered by any "Get a Free Audit" CTA (same page or cross-page)
   useEffect(() => {
     const selectFreeAudit = () => {
       setSubmitted(false);
@@ -117,17 +112,17 @@ const Contact: React.FC = () => {
     {
       id: 'digital-marketing',
       icon: Megaphone,
-      label: isAr ? 'التسويق الرقمي والسوشيال ميديا' : 'Digital Marketing & Social Media',
+      label: isAr ? 'Digital Marketing و Social Media' : 'Digital Marketing & Social Media',
     },
     {
       id: 'web-development',
       icon: Code,
-      label: isAr ? 'تصميم وتطوير المواقع' : 'Web Design & Development',
+      label: isAr ? 'Web Development و Landing Pages' : 'Web Design & Development',
     },
     {
       id: 'lead-generation',
       icon: TrendingUp,
-      label: isAr ? 'توليد العملاء (Lead Generation)' : 'Lead Generation & SEO',
+      label: isAr ? 'Lead Generation و SEO' : 'Lead Generation & SEO',
     },
     {
       id: 'branding',
@@ -137,22 +132,10 @@ const Contact: React.FC = () => {
   ];
 
   const budgetOptions = [
-    {
-      id: 'under-10k',
-      label: isAr ? 'أقل من 10,000 ج.م' : 'Under EGP 10,000',
-    },
-    {
-      id: '10k-25k',
-      label: isAr ? '10,000 – 25,000 ج.م' : 'EGP 10,000–25,000',
-    },
-    {
-      id: '25k-50k',
-      label: isAr ? '25,000 – 50,000 ج.م' : 'EGP 25,000–50,000',
-    },
-    {
-      id: 'over-50k',
-      label: isAr ? 'أكثر من 50,000 ج.م' : 'Over EGP 50,000',
-    },
+    { id: 'under-10k', label: isAr ? 'أقل من 10,000 ج.م' : 'Under EGP 10,000' },
+    { id: '10k-25k', label: isAr ? '10,000 – 25,000 ج.م' : 'EGP 10,000–25,000' },
+    { id: '25k-50k', label: isAr ? '25,000 – 50,000 ج.م' : 'EGP 25,000–50,000' },
+    { id: 'over-50k', label: isAr ? 'أكثر من 50,000 ج.م' : 'Over EGP 50,000' },
   ];
 
   const validateStep = (currentStep: number): boolean => {
@@ -181,11 +164,11 @@ const Contact: React.FC = () => {
         }
         if (!form.pageLink.trim()) {
           errs.pageLink = isAr
-            ? 'يرجى إدخال رابط إنستغرام أو الموقع الإلكتروني'
+            ? 'يرجى إدخال رابط Instagram أو الموقع الإلكتروني'
             : 'Instagram or website link is required';
         } else if (!isValidUrlOrHandle(form.pageLink)) {
           errs.pageLink = isAr
-            ? 'أدخل رابطاً صحيحاً أو حساب إنستغرام مثل @yourbrand'
+            ? 'أدخل رابطاً صحيحاً أو حساب Instagram مثل @yourbrand'
             : 'Enter a valid URL or handle (e.g. @yourbrand or website.com)';
         }
       } else {
@@ -196,7 +179,7 @@ const Contact: React.FC = () => {
         }
         if (form.pageLink.trim() && !isValidUrlOrHandle(form.pageLink)) {
           errs.pageLink = isAr
-            ? 'أدخل رابطاً صحيحاً أو حساب إنستغرام مثل @yourbrand'
+            ? 'أدخل رابطاً صحيحاً أو حساب Instagram مثل @yourbrand'
             : 'Enter a valid URL or handle (e.g. @yourbrand or website.com)';
         }
       }
@@ -239,7 +222,6 @@ const Contact: React.FC = () => {
         return { ...prev, services: alreadySelected ? [] : ['free-audit'] };
       }
 
-      // Selecting any regular service removes 'free-audit' and allows multi-select among regular services
       const withoutAudit = prev.services.filter((s) => s !== 'free-audit');
       const updated = withoutAudit.includes(id)
         ? withoutAudit.filter((s) => s !== id)
@@ -325,16 +307,16 @@ const Contact: React.FC = () => {
   };
 
   const inputBase =
-    'w-full px-4 py-3.5 rounded-xl bg-[#F8F4EE] dark:bg-[#121212] border text-sm text-[#1E1E1E] dark:text-white placeholder:text-[#1E1E1E]/40 dark:placeholder:text-white/40 focus:outline-none focus:border-[#A78BFA] focus:ring-2 focus:ring-[#A78BFA]/20 transition-all duration-200';
-  const inputNormal = 'border-transparent dark:border-white/5';
-  const inputError = 'border-[#FF8FB1] ring-2 ring-[#FF8FB1]/15';
+    'w-full px-4 py-3.5 rounded-2xl bg-[#FAF4EC] dark:bg-[#1E1E1E] border-[1.5px] text-[15px] text-[#1E1E1E] dark:text-[#FAF4EC] placeholder:text-[#1E1E1E]/55 dark:placeholder:text-[#FAF4EC]/55 focus:outline-none focus:border-[#A78BFA] transition-colors duration-200';
+  const inputNormal = 'border-[#1E1E1E]/15 dark:border-[#FAF4EC]/20';
+  const inputError = 'border-[#FF8A3D]';
   const fieldClass = (field: keyof FormErrors) =>
     `${inputBase} ${errors[field] ? inputError : inputNormal}`;
 
   const formVariants = {
-    hidden: { opacity: 0, x: isAr ? -30 : 30 },
+    hidden: { opacity: 0, x: isAr ? -20 : 20 },
     enter: { opacity: 1, x: 0 },
-    exit: { opacity: 0, x: isAr ? 30 : -30 },
+    exit: { opacity: 0, x: isAr ? 20 : -20 },
   };
 
   const visibleSteps = isFreeAudit
@@ -349,46 +331,42 @@ const Contact: React.FC = () => {
         { num: 4, displayNum: 4, label: isAr ? 'بياناتك' : 'Contact' },
       ];
 
-  const progressPercent = isFreeAudit
-    ? step === 4
-      ? 100
-      : 50
-    : (step / 4) * 100;
+  const progressPercent = isFreeAudit ? (step === 4 ? 100 : 50) : (step / 4) * 100;
 
   return (
     <section
       id="contact"
-      className="section-padding bg-[#FBF6EF] dark:bg-[#121212] overflow-hidden transition-colors duration-300"
+      className="section-padding bg-[#FAF4EC] dark:bg-[#1E1E1E] overflow-hidden transition-colors duration-300"
       aria-label="Contact and project inquiry"
     >
       <div className="container-custom">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-14">
           {/* Left: Info column */}
-          <AnimatedSection direction="left" className="lg:col-span-2 flex flex-col gap-8">
+          <AnimatedSection direction="left" className="lg:col-span-2 flex flex-col gap-7">
             <SectionHeading eyebrow={t.badge} title={t.title} align="left" />
-            <p className="text-[#1E1E1E]/70 dark:text-white/70 text-sm leading-relaxed max-w-sm">
+            <p className="text-[#1E1E1E]/85 dark:text-[#FAF4EC]/85 text-[16px] leading-[26px] max-w-sm">
               {t.desc}
             </p>
 
-            <div className="flex flex-col gap-5 mt-4">
+            <div className="flex flex-col gap-5 mt-2">
               <a
                 href="mailto:socialtheclub.3@gmail.com"
                 onClick={handleEmailClick}
                 className="flex items-center gap-4 group cursor-pointer"
               >
-                <div className="w-12 h-12 rounded-2xl bg-[#A78BFA]/15 flex items-center justify-center group-hover:bg-[#A78BFA] transition-colors duration-300">
-                  <Mail size={18} className="text-[#A78BFA] group-hover:text-white transition-colors duration-300" />
+                <div className="w-12 h-12 rounded-full bg-[#A78BFA] text-[#1E1E1E] flex items-center justify-center flex-shrink-0">
+                  <Mail size={18} />
                 </div>
                 <div>
-                  <p className="text-[11px] uppercase tracking-wider text-[#1E1E1E]/50 dark:text-white/50 font-bold mb-1 flex items-center gap-2">
-                    {isAr ? 'البريد الإلكتروني' : 'Email'}
+                  <p className="font-label text-[11px] text-[#1E1E1E] dark:text-[#A78BFA] mb-1 flex items-center gap-2">
+                    {isAr ? 'البريد الإلكتروني' : 'EMAIL'}
                     {copiedEmail && (
-                      <span className="text-[10px] text-[#A78BFA] font-black bg-[#A78BFA]/10 px-2 py-0.5 rounded-full">
-                        {isAr ? 'تم النسخ!' : 'Copied!'}
+                      <span className="text-[10px] bg-[#A78BFA] text-[#1E1E1E] px-2 py-0.5 rounded-full">
+                        {isAr ? 'تم النسخ' : 'Copied'}
                       </span>
                     )}
                   </p>
-                  <p className="text-base font-black text-[#1E1E1E] dark:text-white group-hover:text-[#A78BFA] transition-colors">
+                  <p className="text-base font-semibold text-[#1E1E1E] dark:text-[#FAF4EC] group-hover:underline">
                     socialtheclub.3@gmail.com
                   </p>
                 </div>
@@ -400,81 +378,80 @@ const Contact: React.FC = () => {
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 group"
               >
-                <div className="w-12 h-12 rounded-2xl bg-[#7ED6B7]/15 flex items-center justify-center group-hover:bg-[#7ED6B7] transition-colors duration-300">
-                  <MessageCircle size={18} className="text-[#7ED6B7] group-hover:text-[#1E1E1E] transition-colors duration-300" />
+                <div className="w-12 h-12 rounded-full bg-[#7ED6B7] text-[#1E1E1E] flex items-center justify-center flex-shrink-0">
+                  <MessageCircle size={18} />
                 </div>
                 <div>
-                  <p className="text-[11px] uppercase tracking-wider text-[#1E1E1E]/50 dark:text-white/50 font-bold mb-1">
-                    {isAr ? 'واتساب مباشر' : 'Direct WhatsApp'}
+                  <p className="font-label text-[11px] text-[#1E1E1E] dark:text-[#7ED6B7] mb-1">
+                    {isAr ? 'واتساب مباشر' : 'DIRECT WHATSAPP'}
                   </p>
-                  <p className="text-base font-black text-[#1E1E1E] dark:text-white group-hover:text-[#7ED6B7] transition-colors">
+                  <p className="text-base font-semibold text-[#1E1E1E] dark:text-[#FAF4EC] group-hover:underline" dir="ltr">
                     +20 10 4397 1900
                   </p>
                 </div>
               </a>
             </div>
 
-            <div className="p-6 rounded-3xl bg-gradient-to-br from-[#1E1E1E] to-[#282828] border border-white/10 hidden lg:block mt-auto shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#A78BFA]/20 blur-[50px] rounded-full pointer-events-none" />
-              <p className="text-[10px] font-black uppercase tracking-widest text-[#A78BFA] mb-3 flex items-center gap-2">
+            <div className="p-6 rounded-3xl bg-[#1E1E1E] text-[#FAF4EC] border border-[#FAF4EC]/15 hidden lg:block mt-auto">
+              <p className="font-label text-[#A78BFA] mb-2.5 flex items-center gap-2">
                 <CheckCircle size={14} />
-                {isAr ? 'الرد خلال 24 ساعة' : '24-Hour Reply'}
+                <span>{isAr ? 'الرد خلال 24 ساعة' : '24-HOUR REPLY'}</span>
               </p>
-              <p className="text-xs text-white/80 leading-relaxed font-medium">
+              <p className="text-sm text-[#FAF4EC]/90 leading-relaxed">
                 {t.responseGuarantee}
               </p>
             </div>
           </AnimatedSection>
 
           {/* Right: Multi-Step Form */}
-          <AnimatedSection delay={100} className="lg:col-span-3">
-            <div className="bg-white dark:bg-[#1C1C1C] rounded-3xl p-5 sm:p-10 border border-[#1E1E1E]/8 dark:border-white/10 shadow-xl relative min-h-[400px] flex flex-col">
+          <AnimatedSection delay={80} className="lg:col-span-3">
+            <div className="bg-[#FBE3E0] dark:bg-[#1E1E1E] rounded-3xl p-6 sm:p-10 border-[1.5px] border-[#1E1E1E]/12 dark:border-[#FAF4EC]/15 relative min-h-[400px] flex flex-col">
               {submitted ? (
-                <div className="flex-1 flex flex-col items-center justify-center text-center py-12 animate-in fade-in zoom-in duration-500">
-                  <div className="w-20 h-20 rounded-full bg-[#7ED6B7]/20 flex items-center justify-center text-[#7ED6B7] mb-6">
-                    <CheckCircle size={40} />
+                <div className="flex-1 flex flex-col items-center justify-center text-center py-12">
+                  <div className="w-16 h-16 rounded-full bg-[#7ED6B7] text-[#1E1E1E] flex items-center justify-center mb-6">
+                    <CheckCircle size={32} />
                   </div>
-                  <h3 className="text-3xl font-black text-[#1E1E1E] dark:text-white mb-3">
-                    {isAr ? 'استلمنا طلبك بنجاح! 🚀' : 'Request Received! 🚀'}
+                  <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#1E1E1E] dark:text-[#FAF4EC] mb-3">
+                    {isAr ? 'استلمنا طلبك بنجاح' : 'Request Received'}
                   </h3>
-                  <p className="text-base text-[#1E1E1E]/60 dark:text-white/60 max-w-sm leading-relaxed mb-8">
+                  <p className="text-[16px] leading-[26px] text-[#1E1E1E]/85 dark:text-[#FAF4EC]/85 max-w-sm mb-8">
                     {isAr
-                      ? 'فريقنا بيدرس تفاصيل صفحتك ومشروعك دلوقتي وهنرد عليك خلال 24 ساعة.'
+                      ? 'فريقنا بيدرس تفاصيل صفحتك ومشروعك الآن وسنرد عليك خلال 24 ساعة.'
                       : "Our team is reviewing your details now. We'll get back to you within 24 hours."}
                   </p>
-                  <Button onClick={() => setSubmitted(false)} variant="ghost" size="md">
-                    {isAr ? 'إرسال طلب تاني' : 'Submit Another'}
+                  <Button onClick={() => setSubmitted(false)} variant="outline" size="md">
+                    {isAr ? 'إرسال طلب آخر' : 'Submit Another'}
                   </Button>
                 </div>
               ) : (
                 <>
                   {/* Progress Bar & Step Badges */}
                   <div className="mb-8">
-                    <div className="flex items-center justify-between gap-1 mb-4">
+                    <div className="flex items-center justify-between gap-2 mb-4">
                       {visibleSteps.map((s) => (
                         <div
                           key={s.num}
                           onClick={() => {
                             if (s.num < step) setStep(s.num);
                           }}
-                          className={`flex items-center gap-1.5 text-xs font-bold py-1 px-2.5 rounded-full transition-all ${
+                          className={`flex items-center gap-1.5 text-xs font-medium py-1.5 px-3 rounded-full transition-colors ${
                             step === s.num
-                              ? 'bg-[#A78BFA] text-[#1E1E1E]'
+                              ? 'bg-[#1E1E1E] text-[#FAF4EC] dark:bg-[#A78BFA] dark:text-[#1E1E1E]'
                               : step > s.num
-                              ? 'bg-[#7ED6B7]/20 text-[#7ED6B7] cursor-pointer'
-                              : 'text-[#1E1E1E]/40 dark:text-white/40'
+                              ? 'bg-[#7ED6B7] text-[#1E1E1E] cursor-pointer'
+                              : 'bg-[#FAF4EC] dark:bg-[#1E1E1E] text-[#1E1E1E] dark:text-[#FAF4EC] border border-[#1E1E1E]/15 dark:border-[#FAF4EC]/20'
                           }`}
                         >
-                          <span className="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black border border-current">
+                          <span className="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold">
                             {step > s.num ? '✓' : s.displayNum}
                           </span>
                           <span className="hidden sm:inline text-[11px]">{s.label}</span>
                         </div>
                       ))}
                     </div>
-                    <div className="w-full h-1.5 bg-[#F8F4EE] dark:bg-[#2A2A2A] rounded-full overflow-hidden">
+                    <div className="w-full h-2 bg-[#FAF4EC] dark:bg-[#FAF4EC]/15 rounded-full overflow-hidden">
                       <motion.div
-                        className="h-full bg-gradient-to-r from-[#A78BFA] to-[#7ED6B7]"
+                        className="h-full bg-[#A78BFA] rounded-full"
                         initial={{ width: 0 }}
                         animate={{ width: `${progressPercent}%` }}
                         transition={{ duration: 0.3 }}
@@ -483,7 +460,7 @@ const Contact: React.FC = () => {
                   </div>
 
                   <form onSubmit={handleSubmit} noValidate className="flex-1 flex flex-col relative">
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence mode="wait" initial={false}>
                       {/* STEP 1: SERVICE */}
                       {step === 1 && (
                         <motion.div
@@ -492,11 +469,11 @@ const Contact: React.FC = () => {
                           initial="hidden"
                           animate="enter"
                           exit="exit"
-                          transition={{ duration: 0.3 }}
+                          transition={{ duration: 0.25 }}
                           className="flex flex-col justify-center w-full py-2"
                         >
-                          <h3 className="text-2xl font-black text-[#1E1E1E] dark:text-white mb-6">
-                            {isAr ? 'إيه الخدمة اللي بتدور عليها؟ 👀' : 'What are you looking for? 👀'}
+                          <h3 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-[#FAF4EC] mb-6">
+                            {isAr ? 'ما الخدمة التي تبحث عنها؟' : 'What are you looking for?'}
                           </h3>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                             {serviceOptions.map((opt) => {
@@ -507,59 +484,57 @@ const Contact: React.FC = () => {
                                   key={opt.id}
                                   type="button"
                                   onClick={() => handleServiceToggle(opt.id)}
-                                  className={`p-4 rounded-2xl border-2 text-start transition-all duration-200 flex items-center justify-between gap-4 cursor-pointer ${
+                                  className={`p-4 rounded-2xl border-2 text-start transition-colors duration-200 flex items-center justify-between gap-4 cursor-pointer ${
                                     isAuditOption ? 'sm:col-span-2' : ''
                                   } ${
                                     selected
-                                      ? 'border-[#A78BFA] bg-[#A78BFA]/10 shadow-md scale-[1.01]'
-                                      : isAuditOption
-                                      ? 'border-[#A78BFA]/35 bg-[#A78BFA]/5 hover:border-[#A78BFA] hover:bg-[#A78BFA]/10'
-                                      : 'border-[#1E1E1E]/5 dark:border-white/5 bg-[#F8F4EE]/50 dark:bg-[#121212]/50 hover:border-[#A78BFA]/40 hover:bg-[#A78BFA]/5'
+                                      ? 'border-[#1E1E1E] bg-[#A78BFA] text-[#1E1E1E] dark:border-[#FAF4EC]'
+                                      : 'border-[#1E1E1E]/12 dark:border-[#FAF4EC]/15 bg-[#FAF4EC] dark:bg-[#1E1E1E] text-[#1E1E1E] dark:text-[#FAF4EC] hover:border-[#1E1E1E] dark:hover:border-[#A78BFA]'
                                   }`}
                                 >
-                                  <div className="flex items-center gap-4">
+                                  <div className="flex items-center gap-3.5">
                                     <div
-                                      className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                                      className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${
                                         selected
-                                          ? 'bg-[#A78BFA] text-white'
-                                          : 'bg-white dark:bg-[#1C1C1C] text-[#1E1E1E] dark:text-white'
+                                          ? 'bg-[#1E1E1E] text-[#FAF4EC]'
+                                          : 'bg-[#FBE3E0] dark:bg-[#FAF4EC]/10 text-[#1E1E1E] dark:text-[#FAF4EC]'
                                       }`}
                                     >
                                       <opt.icon size={18} />
                                     </div>
                                     <div>
-                                      <span className="font-bold text-sm text-[#1E1E1E] dark:text-white leading-tight block">
+                                      <span className="font-semibold text-sm leading-tight block">
                                         {opt.label}
                                       </span>
                                       {opt.badge && (
-                                        <span className="text-[11px] font-bold text-[#A78BFA] mt-0.5 block">
+                                        <span className="text-[11px] font-medium mt-0.5 block opacity-90">
                                           {opt.badge}
                                         </span>
                                       )}
                                     </div>
                                   </div>
                                   <div
-                                    className={`w-5 h-5 rounded flex items-center justify-center flex-shrink-0 border-2 ${
+                                    className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 border-2 ${
                                       selected
-                                        ? 'border-[#A78BFA] bg-[#A78BFA]'
-                                        : 'border-[#1E1E1E]/20 dark:border-white/20'
+                                        ? 'border-[#1E1E1E] bg-[#1E1E1E] text-[#FAF4EC]'
+                                        : 'border-[#1E1E1E]/30 dark:border-[#FAF4EC]/35'
                                     }`}
                                   >
-                                    {selected && <CheckCircle size={12} className="text-white" />}
+                                    {selected && <CheckCircle size={12} />}
                                   </div>
                                 </button>
                               );
                             })}
                           </div>
                           {errors.service && (
-                            <p className="text-xs font-bold text-[#FF8FB1] mt-2 animate-pulse">
+                            <p className="text-xs font-semibold text-[#1E1E1E] bg-[#FF8FB1] px-3 py-1.5 rounded-full inline-block mt-1">
                               {errors.service}
                             </p>
                           )}
                         </motion.div>
                       )}
 
-                      {/* STEP 2: BUDGET (skipped for Free Audit) */}
+                      {/* STEP 2: BUDGET */}
                       {step === 2 && !isFreeAudit && (
                         <motion.div
                           key="step2"
@@ -567,50 +542,53 @@ const Contact: React.FC = () => {
                           initial="hidden"
                           animate="enter"
                           exit="exit"
-                          transition={{ duration: 0.3 }}
+                          transition={{ duration: 0.25 }}
                           className="flex flex-col justify-center w-full py-2"
                         >
-                          <h3 className="text-2xl font-black text-[#1E1E1E] dark:text-white mb-6">
+                          <h3 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-[#FAF4EC] mb-6">
                             {isAr
-                              ? 'إيه ميزانيتك الشهرية التقريبية؟ 💰'
-                              : 'What is your estimated monthly budget? 💰'}
+                              ? 'ما ميزانيتك الشهرية التقريبية؟'
+                              : 'What is your estimated monthly budget?'}
                           </h3>
                           <div className="flex flex-col gap-3 mb-4">
-                            {budgetOptions.map((opt) => (
-                              <button
-                                key={opt.id}
-                                type="button"
-                                onClick={() => handleOptionSelect('budget', opt.id)}
-                                className={`p-4 rounded-2xl border-2 text-start transition-all duration-200 flex items-center justify-between cursor-pointer ${
-                                  form.budget === opt.id
-                                    ? 'border-[#FF8A3D] bg-[#FF8A3D]/10 shadow-md scale-[1.01]'
-                                    : 'border-[#1E1E1E]/5 dark:border-white/5 bg-[#F8F4EE]/50 dark:bg-[#121212]/50 hover:border-[#FF8A3D]/40 hover:bg-[#FF8A3D]/5'
-                                }`}
-                              >
-                                <span className="font-black text-base sm:text-lg text-[#1E1E1E] dark:text-white">
-                                  {opt.label}
-                                </span>
-                                <div
-                                  className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
-                                    form.budget === opt.id
-                                      ? 'border-[#FF8A3D] bg-[#FF8A3D]'
-                                      : 'border-[#1E1E1E]/20 dark:border-white/20'
+                            {budgetOptions.map((opt) => {
+                              const selected = form.budget === opt.id;
+                              return (
+                                <button
+                                  key={opt.id}
+                                  type="button"
+                                  onClick={() => handleOptionSelect('budget', opt.id)}
+                                  className={`p-4 rounded-2xl border-2 text-start transition-colors duration-200 flex items-center justify-between cursor-pointer ${
+                                    selected
+                                      ? 'border-[#1E1E1E] bg-[#FFD166] text-[#1E1E1E]'
+                                      : 'border-[#1E1E1E]/12 dark:border-[#FAF4EC]/15 bg-[#FAF4EC] dark:bg-[#1E1E1E] text-[#1E1E1E] dark:text-[#FAF4EC] hover:border-[#1E1E1E] dark:hover:border-[#A78BFA]'
                                   }`}
                                 >
-                                  {form.budget === opt.id && <CheckCircle size={14} className="text-white" />}
-                                </div>
-                              </button>
-                            ))}
+                                  <span className="font-heading font-bold text-base sm:text-lg">
+                                    {opt.label}
+                                  </span>
+                                  <div
+                                    className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                                      selected
+                                        ? 'border-[#1E1E1E] bg-[#1E1E1E] text-[#FAF4EC]'
+                                        : 'border-[#1E1E1E]/30 dark:border-[#FAF4EC]/35'
+                                    }`}
+                                  >
+                                    {selected && <CheckCircle size={14} />}
+                                  </div>
+                                </button>
+                              );
+                            })}
                           </div>
                           {errors.budget && (
-                            <p className="text-xs font-bold text-[#FF8FB1] mt-2 animate-pulse">
+                            <p className="text-xs font-semibold text-[#1E1E1E] bg-[#FF8FB1] px-3 py-1.5 rounded-full inline-block mt-1">
                               {errors.budget}
                             </p>
                           )}
                         </motion.div>
                       )}
 
-                      {/* STEP 3: GOALS / DETAILS (skipped for Free Audit) */}
+                      {/* STEP 3: GOALS / DETAILS */}
                       {step === 3 && !isFreeAudit && (
                         <motion.div
                           key="step3"
@@ -618,16 +596,15 @@ const Contact: React.FC = () => {
                           initial="hidden"
                           animate="enter"
                           exit="exit"
-                          transition={{ duration: 0.3 }}
+                          transition={{ duration: 0.25 }}
                           className="flex flex-col justify-center w-full py-2"
                         >
-                          <h3 className="text-2xl font-black text-[#1E1E1E] dark:text-white mb-6">
-                            {isAr ? 'احكيلنا شوية عن مشروعك 📝' : 'Tell us a bit about your project 📝'}
+                          <h3 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-[#FAF4EC] mb-6">
+                            {isAr ? 'أخبرنا عن مشروعك' : 'Tell us a bit about your project'}
                           </h3>
                           <div className="mb-5">
-                            <label className="block text-[11px] font-black uppercase tracking-wider text-[#1E1E1E]/50 dark:text-white/50 mb-2">
-                              {isAr ? 'تفاصيل المشروع وأهدافك' : 'Project Details & Goals'}{' '}
-                              <span className="text-[#FF8FB1]">*</span>
+                            <label className="block font-label text-[11px] text-[#1E1E1E] dark:text-[#FAF4EC] mb-2">
+                              {isAr ? 'تفاصيل المشروع وأهدافك *' : 'PROJECT DETAILS & GOALS *'}
                             </label>
                             <textarea
                               id="contact-message"
@@ -637,13 +614,13 @@ const Contact: React.FC = () => {
                               onChange={handleChange}
                               placeholder={
                                 isAr
-                                  ? 'إحنا براند X وعايزين نوصل لـ Y عن طريق...'
-                                  : 'We are brand X looking to achieve Y...'
+                                  ? 'أخبرنا عن علامتك التجارية وما ترغب في تحقيقه...'
+                                  : 'Tell us about your brand and what you want to achieve...'
                               }
                               className={fieldClass('projectDetails')}
                             />
                             {errors.projectDetails && (
-                              <p className="text-xs font-bold text-[#FF8FB1] mt-2">
+                              <p className="text-xs font-semibold text-[#1E1E1E] bg-[#FF8FB1] px-3 py-1 rounded-full inline-block mt-2">
                                 {errors.projectDetails}
                               </p>
                             )}
@@ -651,11 +628,8 @@ const Contact: React.FC = () => {
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-2">
                             <div className="min-w-0 w-full">
-                              <label className="block text-[10px] font-black uppercase tracking-wider text-[#1E1E1E]/50 dark:text-white/50 mb-2">
-                                {isAr ? 'اليوم المفضل للمكالمة' : 'Preferred Date'}{' '}
-                                <span className="text-[9px] font-normal opacity-70">
-                                  ({isAr ? 'اختياري' : 'Optional'})
-                                </span>
+                              <label className="block font-label text-[11px] text-[#1E1E1E] dark:text-[#FAF4EC] mb-2">
+                                {isAr ? 'اليوم المفضل (اختياري)' : 'PREFERRED DATE (OPTIONAL)'}
                               </label>
                               <input
                                 type="date"
@@ -666,11 +640,8 @@ const Contact: React.FC = () => {
                               />
                             </div>
                             <div className="min-w-0 w-full">
-                              <label className="block text-[10px] font-black uppercase tracking-wider text-[#1E1E1E]/50 dark:text-white/50 mb-2">
-                                {isAr ? 'الوقت المفضل' : 'Preferred Time'}{' '}
-                                <span className="text-[9px] font-normal opacity-70">
-                                  ({isAr ? 'اختياري' : 'Optional'})
-                                </span>
+                              <label className="block font-label text-[11px] text-[#1E1E1E] dark:text-[#FAF4EC] mb-2">
+                                {isAr ? 'الوقت المفضل (اختياري)' : 'PREFERRED TIME (OPTIONAL)'}
                               </label>
                               <input
                                 type="time"
@@ -684,7 +655,7 @@ const Contact: React.FC = () => {
                         </motion.div>
                       )}
 
-                      {/* STEP 4: FINAL CONTACT STEP (Short version for Free Audit, Full version for other services) */}
+                      {/* STEP 4: FINAL CONTACT STEP */}
                       {step === 4 && (
                         <motion.div
                           key={isFreeAudit ? 'step4-audit' : 'step4-full'}
@@ -692,22 +663,22 @@ const Contact: React.FC = () => {
                           initial="hidden"
                           animate="enter"
                           exit="exit"
-                          transition={{ duration: 0.3 }}
+                          transition={{ duration: 0.25 }}
                           className="flex flex-col justify-center w-full py-2"
                         >
-                          <h3 className="text-2xl font-black text-[#1E1E1E] dark:text-white mb-2">
+                          <h3 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-[#FAF4EC] mb-2">
                             {isFreeAudit
                               ? isAr
-                                ? 'نبعتلك التدقيق المجاني فين؟ ✨'
-                                : 'Where should we send your free audit? ✨'
+                                ? 'أين نرسل لك التدقيق المجاني؟'
+                                : 'Where should we send your free audit?'
                               : isAr
-                              ? 'ممتاز! هنبعتلك الخطة فين؟ 📬'
-                              : 'Awesome! Where should we send it? 📬'}
+                              ? 'كيف نتواصل معك؟'
+                              : 'Where should we send your plan?'}
                           </h3>
                           {isFreeAudit && (
-                            <p className="text-xs sm:text-sm text-[#1E1E1E]/60 dark:text-white/60 mb-6">
+                            <p className="text-sm text-[#1E1E1E]/85 dark:text-[#FAF4EC]/85 mb-6">
                               {isAr
-                                ? 'ابعتلنا رابط صفحتك وهنرجعلك بـ 3 خطوات سريعة وعملية خلال 48 ساعة.'
+                                ? 'أرسل لنا رابط صفحتك وسنرد عليك بـ 3 خطوات عملية خلال 48 ساعة.'
                                 : "Share your page and we'll send 3 quick wins within 48 hours."}
                             </p>
                           )}
@@ -715,8 +686,8 @@ const Contact: React.FC = () => {
                           {isFreeAudit ? (
                             <div className="space-y-4 mb-4">
                               <div>
-                                <label className="block text-[11px] font-black uppercase tracking-wider text-[#1E1E1E]/50 dark:text-white/50 mb-2">
-                                  {isAr ? 'الاسم' : 'Name'} <span className="text-[#FF8FB1]">*</span>
+                                <label className="block font-label text-[11px] text-[#1E1E1E] dark:text-[#FAF4EC] mb-2">
+                                  {isAr ? 'الاسم *' : 'NAME *'}
                                 </label>
                                 <input
                                   type="text"
@@ -727,14 +698,15 @@ const Contact: React.FC = () => {
                                   className={fieldClass('name')}
                                 />
                                 {errors.name && (
-                                  <p className="text-xs font-bold text-[#FF8FB1] mt-1">{errors.name}</p>
+                                  <p className="text-xs font-semibold text-[#1E1E1E] bg-[#FF8FB1] px-3 py-1 rounded-full inline-block mt-1.5">
+                                    {errors.name}
+                                  </p>
                                 )}
                               </div>
 
                               <div>
-                                <label className="block text-[11px] font-black uppercase tracking-wider text-[#1E1E1E]/50 dark:text-white/50 mb-2">
-                                  {isAr ? 'رقم الواتساب' : 'WhatsApp Number'}{' '}
-                                  <span className="text-[#FF8FB1]">*</span>
+                                <label className="block font-label text-[11px] text-[#1E1E1E] dark:text-[#FAF4EC] mb-2">
+                                  {isAr ? 'رقم الواتساب *' : 'WHATSAPP NUMBER *'}
                                 </label>
                                 <input
                                   type="tel"
@@ -745,30 +717,29 @@ const Contact: React.FC = () => {
                                   className={fieldClass('phone')}
                                 />
                                 {errors.phone && (
-                                  <p className="text-xs font-bold text-[#FF8FB1] mt-1">{errors.phone}</p>
+                                  <p className="text-xs font-semibold text-[#1E1E1E] bg-[#FF8FB1] px-3 py-1 rounded-full inline-block mt-1.5">
+                                    {errors.phone}
+                                  </p>
                                 )}
                               </div>
 
                               <div>
-                                <label className="block text-[11px] font-black uppercase tracking-wider text-[#1E1E1E]/50 dark:text-white/50 mb-2">
-                                  {isAr ? 'رابط إنستغرام أو الموقع الإلكتروني' : 'Instagram or Website Link'}{' '}
-                                  <span className="text-[#FF8FB1]">*</span>
+                                <label className="block font-label text-[11px] text-[#1E1E1E] dark:text-[#FAF4EC] mb-2">
+                                  {isAr
+                                    ? 'رابط Instagram أو الموقع الإلكتروني *'
+                                    : 'INSTAGRAM OR WEBSITE LINK *'}
                                 </label>
                                 <input
                                   type="text"
                                   name="pageLink"
                                   value={form.pageLink}
                                   onChange={handleChange}
-                                  placeholder={
-                                    isAr
-                                      ? '@yourbrand أو https://yourbrand.com'
-                                      : '@yourbrand or https://yourbrand.com'
-                                  }
+                                  placeholder="@yourbrand or https://yourbrand.com"
                                   dir="ltr"
                                   className={fieldClass('pageLink')}
                                 />
                                 {errors.pageLink && (
-                                  <p className="text-xs font-bold text-[#FF8FB1] mt-1">
+                                  <p className="text-xs font-semibold text-[#1E1E1E] bg-[#FF8FB1] px-3 py-1 rounded-full inline-block mt-1.5">
                                     {errors.pageLink}
                                   </p>
                                 )}
@@ -777,9 +748,8 @@ const Contact: React.FC = () => {
                           ) : (
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 mt-4">
                               <div>
-                                <label className="block text-[11px] font-black uppercase tracking-wider text-[#1E1E1E]/50 dark:text-white/50 mb-2">
-                                  {isAr ? 'اسمك الكريم' : 'Your Name'}{' '}
-                                  <span className="text-[#FF8FB1]">*</span>
+                                <label className="block font-label text-[11px] text-[#1E1E1E] dark:text-[#FAF4EC] mb-2">
+                                  {isAr ? 'الاسم *' : 'YOUR NAME *'}
                                 </label>
                                 <input
                                   type="text"
@@ -790,12 +760,14 @@ const Contact: React.FC = () => {
                                   className={fieldClass('name')}
                                 />
                                 {errors.name && (
-                                  <p className="text-xs font-bold text-[#FF8FB1] mt-1">{errors.name}</p>
+                                  <p className="text-xs font-semibold text-[#1E1E1E] bg-[#FF8FB1] px-3 py-1 rounded-full inline-block mt-1.5">
+                                    {errors.name}
+                                  </p>
                                 )}
                               </div>
                               <div>
-                                <label className="block text-[11px] font-black uppercase tracking-wider text-[#1E1E1E]/50 dark:text-white/50 mb-2">
-                                  {isAr ? 'اسم الشركة / العلامة' : 'Brand / Company Name'}
+                                <label className="block font-label text-[11px] text-[#1E1E1E] dark:text-[#FAF4EC] mb-2">
+                                  {isAr ? 'اسم العلامة / الشركة' : 'BRAND / COMPANY NAME'}
                                 </label>
                                 <input
                                   type="text"
@@ -807,9 +779,8 @@ const Contact: React.FC = () => {
                                 />
                               </div>
                               <div className="sm:col-span-2">
-                                <label className="block text-[11px] font-black uppercase tracking-wider text-[#1E1E1E]/50 dark:text-white/50 mb-2">
-                                  {isAr ? 'البريد الإلكتروني' : 'Email Address'}{' '}
-                                  <span className="text-[#FF8FB1]">*</span>
+                                <label className="block font-label text-[11px] text-[#1E1E1E] dark:text-[#FAF4EC] mb-2">
+                                  {isAr ? 'البريد الإلكتروني *' : 'EMAIL ADDRESS *'}
                                 </label>
                                 <input
                                   type="email"
@@ -820,12 +791,14 @@ const Contact: React.FC = () => {
                                   className={fieldClass('email')}
                                 />
                                 {errors.email && (
-                                  <p className="text-xs font-bold text-[#FF8FB1] mt-1">{errors.email}</p>
+                                  <p className="text-xs font-semibold text-[#1E1E1E] bg-[#FF8FB1] px-3 py-1 rounded-full inline-block mt-1.5">
+                                    {errors.email}
+                                  </p>
                                 )}
                               </div>
                               <div className="sm:col-span-2">
-                                <label className="block text-[11px] font-black uppercase tracking-wider text-[#1E1E1E]/50 dark:text-white/50 mb-2">
-                                  {isAr ? 'رقم الموبايل / واتساب' : 'Phone / WhatsApp'}
+                                <label className="block font-label text-[11px] text-[#1E1E1E] dark:text-[#FAF4EC] mb-2">
+                                  {isAr ? 'رقم الموبايل / واتساب' : 'PHONE / WHATSAPP'}
                                 </label>
                                 <input
                                   type="tel"
@@ -837,24 +810,22 @@ const Contact: React.FC = () => {
                                 />
                               </div>
                               <div className="sm:col-span-2">
-                                <label className="block text-[11px] font-black uppercase tracking-wider text-[#1E1E1E]/50 dark:text-white/50 mb-2">
-                                  {isAr ? 'رابط إنستغرام أو الموقع الإلكتروني' : 'Instagram or Website Link'}
+                                <label className="block font-label text-[11px] text-[#1E1E1E] dark:text-[#FAF4EC] mb-2">
+                                  {isAr
+                                    ? 'رابط Instagram أو الموقع الإلكتروني'
+                                    : 'INSTAGRAM OR WEBSITE LINK'}
                                 </label>
                                 <input
                                   type="text"
                                   name="pageLink"
                                   value={form.pageLink}
                                   onChange={handleChange}
-                                  placeholder={
-                                    isAr
-                                      ? '@yourbrand أو https://yourbrand.com'
-                                      : '@yourbrand or https://yourbrand.com'
-                                  }
+                                  placeholder="@yourbrand or https://yourbrand.com"
                                   dir="ltr"
                                   className={fieldClass('pageLink')}
                                 />
                                 {errors.pageLink && (
-                                  <p className="text-xs font-bold text-[#FF8FB1] mt-1">
+                                  <p className="text-xs font-semibold text-[#1E1E1E] bg-[#FF8FB1] px-3 py-1 rounded-full inline-block mt-1.5">
                                     {errors.pageLink}
                                   </p>
                                 )}
@@ -866,15 +837,14 @@ const Contact: React.FC = () => {
                     </AnimatePresence>
                   </form>
 
-                  {/* Navigation Buttons */}
-                  <div className="mt-8 pt-6 border-t border-[#1E1E1E]/5 dark:border-white/5 flex items-center justify-between sticky bottom-0 bg-white dark:bg-[#1C1C1C] z-10">
+                  {/* Navigation Buttons: Pills, ONE arrow */}
+                  <div className="mt-8 pt-6 border-t border-[#1E1E1E]/10 dark:border-[#FAF4EC]/12 flex items-center justify-between">
                     {step > 1 ? (
                       <button
                         type="button"
                         onClick={handlePrev}
-                        className="px-5 py-2.5 rounded-xl text-sm font-bold text-[#1E1E1E]/60 dark:text-white/60 hover:text-[#1E1E1E] dark:hover:text-white hover:bg-[#F8F4EE] dark:hover:bg-[#2A2A2A] transition-all flex items-center gap-2 cursor-pointer"
+                        className="px-5 py-2.5 rounded-full font-label border-[1.5px] border-[#1E1E1E] dark:border-[#FAF4EC] text-[#1E1E1E] dark:text-[#FAF4EC] hover:bg-[#1E1E1E] hover:text-[#FAF4EC] dark:hover:bg-[#FAF4EC] dark:hover:text-[#1E1E1E] transition-colors cursor-pointer"
                       >
-                        <ArrowLeft size={16} className={isAr ? 'rotate-180' : ''} />
                         {isAr ? 'السابق' : 'Back'}
                       </button>
                     ) : (
@@ -882,41 +852,28 @@ const Contact: React.FC = () => {
                     )}
 
                     {step < 4 ? (
-                      <Button
-                        type="button"
-                        onClick={handleNext}
-                        variant="primary"
-                        size="lg"
-                        className="flex items-center gap-2"
-                      >
-                        {isAr ? 'التالي' : 'Next Step'}
-                        <ArrowRight size={16} className={isAr ? 'rotate-180' : ''} />
+                      <Button type="button" onClick={handleNext} variant="primary" size="md">
+                        {isAr ? 'التالي ←' : 'Next Step →'}
                       </Button>
                     ) : (
                       <Button
                         type="submit"
                         onClick={handleSubmit}
                         variant="primary"
-                        size="lg"
+                        size="md"
                         disabled={loading}
-                        className="flex items-center gap-2 bg-gradient-to-r from-[#A78BFA] to-[#FF8FB1] hover:scale-105 transition-transform shadow-lg shadow-[#A78BFA]/30 border-none"
                       >
-                        {loading ? (
-                          <span className="flex items-center gap-2">
-                            <span className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                            {isAr ? 'جاري الإرسال...' : 'Sending...'}
-                          </span>
-                        ) : (
-                          <span className="flex items-center gap-2">
-                            {isFreeAudit
-                              ? isAr
-                                ? 'احصل على تدقيقي المجاني ←'
-                                : 'Get My Free Audit →'
-                              : isAr
-                              ? 'إرسال طلب العمل 🚀'
-                              : 'Submit Project 🚀'}
-                          </span>
-                        )}
+                        {loading
+                          ? isAr
+                            ? 'جاري الإرسال...'
+                            : 'Sending...'
+                          : isFreeAudit
+                          ? isAr
+                            ? 'احصل على تدقيقي المجاني ←'
+                            : 'Get My Free Audit →'
+                          : isAr
+                          ? 'إرسال الطلب ←'
+                          : 'Submit Request →'}
                       </Button>
                     )}
                   </div>
