@@ -64,7 +64,7 @@ const EasterEgg: React.FC = () => {
           exit={{ opacity: 0 }}
           className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden"
         >
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-md" />
+          <div className="absolute inset-0 bg-[#1E1E1E]/80" />
           
           <motion.div 
             initial={{ scale: 0.5, opacity: 0, x: '-50%', y: '-50%' }}
@@ -75,11 +75,11 @@ const EasterEgg: React.FC = () => {
             <motion.h2 
               animate={{ y: [0, -15, 0] }}
               transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-              className="text-5xl md:text-8xl font-black text-white mb-4 drop-shadow-[0_0_20px_rgba(255,255,255,0.5)]"
+              className="font-heading text-5xl md:text-8xl font-bold text-[#FAF4EC] mb-4"
             >
-              GROWTH MODE 🚀
+              GROWTH MODE
             </motion.h2>
-            <p className="text-2xl text-[#A78BFA] font-bold drop-shadow-lg uppercase tracking-widest">
+            <p className="font-label text-xl text-[#A78BFA]">
               To The Moon!
             </p>
           </motion.div>
