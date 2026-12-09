@@ -6,7 +6,6 @@ import Services from '../components/sections/Services';
 import TheSystem from '../components/sections/TheSystem';
 import OurWork from '../components/sections/OurWork';
 import Process from '../components/sections/Process';
-import WhyUs from '../components/sections/WhyUs';
 import FoundingClients from '../components/sections/FoundingClients';
 import About from '../components/sections/About';
 import FreeAudit from '../components/sections/FreeAudit';
@@ -27,7 +26,6 @@ const Home: React.FC = () => {
       <TheSystem />
       <OurWork />
       <Process />
-      <WhyUs />
       <FoundingClients />
       <About />
       <FreeAudit />
