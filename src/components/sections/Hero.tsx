@@ -1,24 +1,14 @@
-import React, { useEffect, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React from 'react';
 import Button from '../ui/Button';
-import InteractiveBackground from '../ui/InteractiveBackground';
+import SparkCluster from '../ui/SparkCluster';
 import { useApp } from '../../context/AppContext';
 import { translations } from '../../data/translations';
 import { goToFreeAuditForm } from '../../utils/contactHelper';
 
 const Hero: React.FC = () => {
-  const [loaded, setLoaded] = useState(false);
   const { lang } = useApp();
+  const isAr = lang === 'ar';
   const t = translations[lang].hero;
-
-  const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 1000], [0, 200]);
-  const y2 = useTransform(scrollY, [0, 1000], [0, -150]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoaded(true), 60);
-    return () => clearTimeout(timer);
-  }, []);
 
   const handleScroll = (href: string) => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -26,88 +16,45 @@ const Hero: React.FC = () => {
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const servicePills = [
+    { short: 'MARKETING', full: 'Digital Marketing', bg: '#FF8FB1' },
+    { short: 'WEB', full: 'Web Development', bg: '#FFD166' },
+    { short: 'LEADS', full: 'Lead Generation', bg: '#7ED6B7' },
+  ];
+
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden bg-[#FBF6EF] dark:bg-[#121212] transition-colors duration-300"
+      className="relative bg-[#FAF4EC] dark:bg-[#1E1E1E] pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden transition-colors duration-300"
       aria-label="Hero section"
     >
-      {/* Background decorative shapes */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <motion.div
-          className="absolute -top-24 -right-24 w-[500px] h-[500px] rounded-full opacity-[0.14] dark:opacity-[0.2]"
-          style={{ background: 'radial-gradient(circle, #A78BFA 0%, transparent 70%)', y: y1 }}
-        />
-        <motion.div
-          className="absolute -bottom-20 -left-20 w-[350px] h-[350px] rounded-full opacity-[0.10] dark:opacity-[0.15]"
-          style={{ background: 'radial-gradient(circle, #FF8FB1 0%, transparent 70%)', y: y2 }}
-        />
-        <div className="absolute top-1/3 right-[15%] w-3 h-3 rounded-full bg-[#FF8A3D] opacity-60" />
-        <div className="absolute top-1/2 left-[8%] w-2 h-2 rounded-full bg-[#FFD166] opacity-50" />
-        <div className="absolute bottom-1/3 right-[20%] w-2 h-2 rounded-full bg-[#7ED6B7] opacity-50" />
-      </div>
-
-      <InteractiveBackground />
-
-      {/* Spark lines (brand accent) */}
-      <div
-        className={`absolute top-[18%] ${lang === 'ar' ? 'left-[12%]' : 'right-[12%]'} pointer-events-none`}
-        aria-hidden="true"
-      >
-        <div className="flex flex-col gap-2 items-center">
-          <div
-            className="w-[5px] h-[30px] rounded-full bg-[#FF8FB1] opacity-80"
-            style={{ transform: 'rotate(-15deg)' }}
-          />
-          <div
-            className="w-[5px] h-[22px] rounded-full bg-[#FF8A3D] opacity-80"
-            style={{ transform: 'rotate(10deg)', marginLeft: '14px' }}
-          />
-          <div
-            className="w-[5px] h-[18px] rounded-full bg-[#FFD166] opacity-80"
-            style={{ transform: 'rotate(-5deg)', marginLeft: '-8px' }}
-          />
-        </div>
-      </div>
-
-      <div className="container-custom py-32 lg:py-40 relative z-10">
+      <div className="container-custom relative z-10">
         <div className="max-w-4xl">
           {/* Eyebrow */}
-          <div
-            className="inline-flex items-center gap-2 mb-6 transition-all duration-700"
-            style={{
-              opacity: loaded ? 1 : 1,
-              transform: loaded ? 'translateY(0)' : 'translateY(0)',
-            }}
-          >
-            <span className="w-2 h-2 rounded-full bg-[#A78BFA]" />
-            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.15em] text-[#A78BFA]">
+          <div className="inline-flex items-center gap-2.5 mb-6">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#A78BFA]" aria-hidden="true" />
+            <span className="font-label text-[#1E1E1E] dark:text-[#FAF4EC]">
               {t.badge}
             </span>
           </div>
 
-          {/* Page's only H1 */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-black leading-[1.12] text-[#1E1E1E] dark:text-white mb-6">
+          {/* Page's ONLY H1 */}
+          <h1 className="font-heading font-bold text-[40px] leading-[44px] md:text-[64px] md:leading-[64px] text-[#1E1E1E] dark:text-[#FAF4EC] mb-6">
             <span>{t.headlineStart}</span>
-            <span
-              className="italic font-bold mx-1.5 inline-block"
-              style={{
-                color: '#A78BFA',
-                fontFamily: lang === 'ar' ? 'inherit' : "Georgia, 'Times New Roman', serif",
-              }}
-            >
-              {t.headlineItalic}
-            </span>{' '}
-            <span>{t.headlineEnd}</span>
+            <span className="accent-word mx-1">{t.headlineAccent}</span>
+            <SparkCluster
+              size="md"
+              className={`align-top -mt-2 ${isAr ? 'mr-1.5 -scale-x-100' : 'ml-1.5'}`}
+            />
           </h1>
 
           {/* Subheadline */}
-          <p className="text-lg sm:text-xl text-[#1E1E1E]/70 dark:text-white/70 max-w-2xl leading-relaxed mb-10">
+          <p className="text-[16px] leading-[26px] md:text-[18px] md:leading-[28px] text-[#1E1E1E]/85 dark:text-[#FAF4EC]/90 max-w-2xl mb-9">
             {t.subheadline}
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-wrap items-center gap-4 mb-14">
+          <div className="flex flex-wrap items-center gap-4 mb-10">
             <Button
               href="#contact"
               variant="primary"
@@ -119,7 +66,7 @@ const Hero: React.FC = () => {
             </Button>
             <Button
               href="#work"
-              variant="ghost"
+              variant="outline"
               size="lg"
               id="hero-cta-secondary"
               onClick={handleScroll('#work')}
@@ -128,41 +75,20 @@ const Hero: React.FC = () => {
             </Button>
           </div>
 
-          {/* Service tags */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            {[
-              { label: t.marketing, color: '#A78BFA' },
-              { label: t.web, color: '#FF8A3D' },
-              { label: t.leads, color: '#7ED6B7' },
-            ].map((tag, i) => (
-              <React.Fragment key={tag.label}>
-                {i > 0 && (
-                  <span className="w-1.5 h-1.5 rounded-full opacity-40 bg-[#1E1E1E] dark:bg-white" />
-                )}
-                <span
-                  className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em]"
-                  style={{ color: tag.color }}
-                >
-                  {tag.label}
-                </span>
-              </React.Fragment>
+          {/* Service pills: one single line on mobile (375px), full labels on sm+ */}
+          <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 sm:gap-3" dir="ltr">
+            {servicePills.map((pill) => (
+              <span
+                key={pill.short}
+                style={{ backgroundColor: pill.bg }}
+                className="inline-flex items-center justify-center rounded-full px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.2em] text-[#1E1E1E] whitespace-nowrap"
+              >
+                <span className="sm:hidden">{pill.short}</span>
+                <span className="hidden sm:inline">{pill.full}</span>
+              </span>
             ))}
           </div>
         </div>
-      </div>
-
-      {/* Bottom scroll indicator */}
-      <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 transition-all duration-700"
-        style={{
-          opacity: loaded ? 0.4 : 0.4,
-        }}
-        aria-hidden="true"
-      >
-        <span className="text-xs font-semibold uppercase tracking-widest text-[#1E1E1E]/60 dark:text-white/60">
-          {t.scroll}
-        </span>
-        <div className="w-[1px] h-8 bg-gradient-to-b from-[#1E1E1E]/40 dark:from-white/40 to-transparent" />
       </div>
     </section>
   );
