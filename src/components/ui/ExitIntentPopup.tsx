@@ -1,102 +1,75 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { X, ArrowRight, Zap, MessageCircle } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { goToFreeAuditForm } from '../../utils/contactHelper';
+import Button from './Button';
+
+const STORAGE_KEY = 'tsc_exit_popup_seen';
 
 const ExitIntentPopup: React.FC = () => {
   const { lang } = useApp();
   const [isVisible, setIsVisible] = useState(false);
-  const [hasShown, setHasShown] = useState(false);
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const cardRef = useRef<HTMLDivElement>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
   const isAr = lang === 'ar';
 
   useEffect(() => {
-    const alreadyDismissed = sessionStorage.getItem('tsc_exit_popup_shown');
-    if (alreadyDismissed) return;
+    if (typeof window === 'undefined') return;
+    // Desktop exit-intent only: never on mobile or touch-only devices, max once per visitor
+    if (window.innerWidth < 1024 || !window.matchMedia('(hover: hover)').matches) return;
+    if (localStorage.getItem(STORAGE_KEY) === '1') return;
+
+    let armed = false;
+    // Arm only after user has interacted/settled so page load or language switch never triggers it
+    const armTimer = setTimeout(() => {
+      armed = true;
+    }, 5000);
 
     const handleMouseLeave = (e: MouseEvent) => {
-      if (e.clientY > 10) return; // Only trigger when mouse leaves from top
-      if (hasShown) return;
+      if (!armed) return;
+      if (e.clientY > 10) return;
+      if (localStorage.getItem(STORAGE_KEY) === '1') return;
 
-      // Small delay to avoid false triggers
-      timerRef.current = setTimeout(() => {
-        setIsVisible(true);
-        setHasShown(true);
-        sessionStorage.setItem('tsc_exit_popup_shown', '1');
-      }, 200);
+      localStorage.setItem(STORAGE_KEY, '1');
+      setIsVisible(true);
     };
-
-    // Mobile: show after 45s on page
-    const mobileTimer = setTimeout(() => {
-      if (!hasShown && window.innerWidth < 768) {
-        setIsVisible(true);
-        setHasShown(true);
-        sessionStorage.setItem('tsc_exit_popup_shown', '1');
-      }
-    }, 45000);
 
     document.addEventListener('mouseleave', handleMouseLeave);
-
     return () => {
+      clearTimeout(armTimer);
       document.removeEventListener('mouseleave', handleMouseLeave);
-      if (timerRef.current) clearTimeout(timerRef.current);
-      clearTimeout(mobileTimer);
     };
-  }, [hasShown]);
+  }, []);
 
   useEffect(() => {
-    if (isVisible) {
-      document.body.style.overflow = 'hidden';
-      setTimeout(() => {
-        if (overlayRef.current) overlayRef.current.style.opacity = '1';
-        if (cardRef.current) {
-          cardRef.current.style.opacity = '1';
-          cardRef.current.style.transform = 'translateY(0) scale(1)';
-        }
-      }, 10);
-    } else {
+    if (!isVisible) return;
+    document.body.style.overflow = 'hidden';
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsVisible(false);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => {
       document.body.style.overflow = '';
-    }
+      window.removeEventListener('keydown', handleKey);
+    };
   }, [isVisible]);
-
-  const handleClose = () => {
-    if (overlayRef.current) overlayRef.current.style.opacity = '0';
-    if (cardRef.current) {
-      cardRef.current.style.opacity = '0';
-      cardRef.current.style.transform = 'translateY(24px) scale(0.96)';
-    }
-    setTimeout(() => setIsVisible(false), 280);
-  };
 
   if (!isVisible) return null;
 
   const content = {
     en: {
-      eyebrow: '⚡ WAIT — Before You Go',
-      headline: 'Get a Free Audit of Your Page',
-      sub: 'Delivered within 48 hours',
-      desc: "Send us your Instagram or website. Within 48 hours, we'll send you 3 quick wins you can use right away — whether you work with us or not.",
-      offer1: '3 quick wins for your Instagram or website',
-      offer2: 'Clear look at your content, offer & lead flow',
-      offer3: 'Zero cost and zero commitment',
+      eyebrow: 'BEFORE YOU GO',
+      headline: 'Get a free audit of your page.',
+      desc: "Send us your Instagram or website. Within 48 hours, we'll send you 3 quick wins you can use right away, whether you work with us or not.",
       cta: 'Get My Free Audit →',
-      whatsapp: 'Chat on WhatsApp Instead',
-      dismiss: 'No thanks, maybe later',
+      whatsapp: 'Or chat with us on WhatsApp',
+      dismiss: 'No thanks',
     },
     ar: {
-      eyebrow: '⚡ لحظة — قبل أن تغادر',
-      headline: 'احصل على تدقيق مجاني لصفحتك',
-      sub: 'يصلك خلال 48 ساعة',
-      desc: 'أرسل لنا رابط إنستغرام أو موقعك الإلكتروني. خلال 48 ساعة سنرسل لك 3 خطوات سريعة يمكنك تطبيقها فوراً، سواء عملت معنا أم لا.',
-      offer1: '3 خطوات عملية سريعة لصفحتك أو موقعك',
-      offer2: 'نظرة واضحة على المحتوى والعرض ومسار العملاء',
-      offer3: 'مجاناً تماماً وبدون أي التزام',
+      eyebrow: 'قبل أن تغادر',
+      headline: 'احصل على تدقيق مجاني لصفحتك.',
+      desc: 'أرسل لنا رابط Instagram أو موقعك الإلكتروني. خلال 48 ساعة سنرسل لك 3 خطوات سريعة وعملية يمكنك تطبيقها فوراً، سواء عملت معنا أم لا.',
       cta: 'احصل على تدقيقي المجاني ←',
-      whatsapp: 'تحدث معنا على واتساب',
-      dismiss: 'لا شكراً، ربما لاحقاً',
+      whatsapp: 'أو تواصل معنا عبر واتساب',
+      dismiss: 'لا شكراً',
     },
   };
 
@@ -104,181 +77,69 @@ const ExitIntentPopup: React.FC = () => {
 
   return (
     <div
-      ref={overlayRef}
-      onClick={(e) => e.target === overlayRef.current && handleClose()}
-      style={{
-        position: 'fixed', inset: 0, zIndex: 99999,
-        background: 'rgba(0,0,0,0.7)',
-        backdropFilter: 'blur(10px)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        padding: '16px',
-        opacity: 0,
-        transition: 'opacity 0.28s ease',
-        direction: isAr ? 'rtl' : 'ltr',
-      }}
+      onClick={(e) => e.target === e.currentTarget && setIsVisible(false)}
+      className="fixed inset-0 z-[9999] bg-[#1E1E1E]/75 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
-      aria-label={isAr ? 'عرض خاص' : 'Special Offer'}
+      aria-label={t.headline}
+      dir={isAr ? 'rtl' : 'ltr'}
     >
-      <div
-        ref={cardRef}
-        style={{
-          width: '100%',
-          maxWidth: 520,
-          borderRadius: 24,
-          overflow: 'hidden',
-          opacity: 0,
-          transform: 'translateY(24px) scale(0.96)',
-          transition: 'opacity 0.28s ease, transform 0.28s ease',
-          boxShadow: '0 40px 100px rgba(0,0,0,0.5)',
-          position: 'relative',
-        }}
-      >
-        {/* Top gradient band */}
-        <div style={{
-          background: 'linear-gradient(135deg, #7C3AED 0%, #A78BFA 50%, #FF8A3D 100%)',
-          padding: '28px 32px 24px',
-          position: 'relative',
-          overflow: 'hidden',
-        }}>
-          {/* Decorative circles */}
-          <div style={{ position: 'absolute', top: -50, right: -50, width: 180, height: 180, borderRadius: '50%', background: 'rgba(255,255,255,0.07)' }} />
-          <div style={{ position: 'absolute', bottom: -40, left: -20, width: 120, height: 120, borderRadius: '50%', background: 'rgba(255,255,255,0.05)' }} />
+      <div className="w-full max-w-md rounded-3xl bg-[#FAF4EC] dark:bg-[#1E1E1E] border-[1.5px] border-[#1E1E1E]/15 dark:border-[#FAF4EC]/15 p-8 relative shadow-2xl">
+        <button
+          type="button"
+          onClick={() => setIsVisible(false)}
+          aria-label={isAr ? 'إغلاق' : 'Close'}
+          className={`absolute top-5 ${
+            isAr ? 'left-5' : 'right-5'
+          } w-9 h-9 rounded-full border border-[#1E1E1E]/20 dark:border-[#FAF4EC]/25 flex items-center justify-center text-[#1E1E1E] dark:text-[#FAF4EC] cursor-pointer`}
+        >
+          <X size={16} />
+        </button>
 
-          <button
-            onClick={handleClose}
-            aria-label="Close popup"
-            style={{
-              position: 'absolute', top: 14, right: isAr ? 'auto' : 14, left: isAr ? 14 : 'auto',
-              background: 'rgba(0,0,0,0.25)', border: 'none', borderRadius: '50%',
-              width: 32, height: 32, cursor: 'pointer',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              backdropFilter: 'blur(4px)',
-              transition: 'background 0.2s',
-            }}
-            onMouseEnter={e => (e.currentTarget.style.background = 'rgba(0,0,0,0.45)')}
-            onMouseLeave={e => (e.currentTarget.style.background = 'rgba(0,0,0,0.25)')}
-          >
-            <X size={14} color="white" />
-          </button>
+        <span className="inline-flex items-center gap-2 font-label text-[#1E1E1E] dark:text-[#A78BFA] mb-4">
+          <span className="w-2 h-2 rounded-full bg-[#A78BFA]" aria-hidden="true" />
+          <span>{t.eyebrow}</span>
+        </span>
 
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: 6,
-            background: 'rgba(255,255,255,0.18)',
-            backdropFilter: 'blur(4px)',
-            border: '1px solid rgba(255,255,255,0.25)',
-            borderRadius: '999px',
-            padding: '4px 12px',
-            marginBottom: 12,
-          }}>
-            <Zap size={10} color="white" fill="white" />
-            <span style={{ color: 'white', fontSize: 10, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase' }}>{t.eyebrow.replace('⚡ ', '')}</span>
-          </div>
+        <h2 className="font-heading text-[28px] leading-[32px] font-bold text-[#1E1E1E] dark:text-[#FAF4EC] mb-3">
+          {t.headline}
+        </h2>
 
-          <h2 style={{ color: 'white', fontSize: 'clamp(22px, 5vw, 28px)', fontWeight: 900, margin: '0 0 3px', lineHeight: 1.2 }}>
-            {t.headline}
-          </h2>
-          <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: 16, fontWeight: 600, margin: 0 }}>{t.sub}</p>
-        </div>
+        <p className="text-[16px] leading-[26px] text-[#1E1E1E]/85 dark:text-[#FAF4EC]/85 mb-6">
+          {t.desc}
+        </p>
 
-        {/* Body */}
-        <div style={{ background: '#fff', padding: '28px 32px 32px' }} className="dark:bg-[#1C1C1C]">
-
-          <p style={{ fontSize: 14, lineHeight: 1.75, marginBottom: 20 }} className="text-[#1E1E1E]/70 dark:text-white/65">
-            {t.desc}
-          </p>
-
-          {/* Offer bullets */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 24 }}>
-            {[t.offer1, t.offer2, t.offer3].map((item, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div style={{
-                  width: 22, height: 22, borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #A78BFA, #7C3AED)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  flexShrink: 0,
-                }}>
-                  <span style={{ color: 'white', fontSize: 11, fontWeight: 900 }}>✓</span>
-                </div>
-                <span style={{ fontSize: 13, fontWeight: 700 }} className="text-[#1E1E1E]/85 dark:text-white/85">{item}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Primary CTA */}
-          <a
-            id="exit-popup-cta"
+        <div className="flex flex-col items-center gap-4">
+          <Button
             href="#contact"
+            variant="primary"
+            size="lg"
+            id="exit-popup-cta"
+            className="w-full"
             onClick={(e) => {
               e.preventDefault();
-              handleClose();
-              setTimeout(() => {
-                goToFreeAuditForm();
-              }, 300);
-            }}
-            style={{
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-              width: '100%', padding: '14px 24px',
-              background: 'linear-gradient(135deg, #7C3AED, #A78BFA)',
-              color: 'white', fontWeight: 800, fontSize: 14,
-              borderRadius: 12, textDecoration: 'none',
-              marginBottom: 10,
-              transition: 'transform 0.2s, box-shadow 0.2s',
-              boxShadow: '0 4px 20px rgba(124,58,237,0.4)',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.transform = 'translateY(-2px)';
-              e.currentTarget.style.boxShadow = '0 8px 30px rgba(124,58,237,0.55)';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.boxShadow = '0 4px 20px rgba(124,58,237,0.4)';
+              setIsVisible(false);
+              setTimeout(() => goToFreeAuditForm(), 150);
             }}
           >
             {t.cta}
-            <ArrowRight size={15} />
-          </a>
+          </Button>
 
-          {/* WhatsApp CTA */}
           <a
             id="exit-popup-whatsapp"
-            href="https://wa.me/201043971900?text=Hi, I'd like a free growth audit for my business"
+            href="https://wa.me/201043971900?text=Hi,%20I'd%20like%20a%20free%20audit%20of%20my%20page"
             target="_blank"
             rel="noopener noreferrer"
-            style={{
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-              width: '100%', padding: '12px 24px',
-              background: '#25D366',
-              color: 'white', fontWeight: 700, fontSize: 13,
-              borderRadius: 12, textDecoration: 'none',
-              marginBottom: 16,
-              transition: 'transform 0.2s, opacity 0.2s',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.transform = 'translateY(-1px)';
-              e.currentTarget.style.opacity = '0.9';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.opacity = '1';
-            }}
+            className="text-sm font-medium text-[#1E1E1E] dark:text-[#FAF4EC] underline underline-offset-4 hover:text-[#1E1E1E]/80"
           >
-            <MessageCircle size={15} />
             {t.whatsapp}
           </a>
 
-          {/* Dismiss link */}
           <button
+            type="button"
             id="exit-popup-dismiss"
-            onClick={handleClose}
-            style={{
-              display: 'block', width: '100%',
-              background: 'none', border: 'none', cursor: 'pointer',
-              fontSize: 11, fontWeight: 600, textAlign: 'center',
-              transition: 'opacity 0.2s',
-              padding: '4px 0',
-            }}
-            className="text-[#1E1E1E]/35 dark:text-white/35 hover:opacity-70"
+            onClick={() => setIsVisible(false)}
+            className="text-xs font-medium text-[#1E1E1E]/75 dark:text-[#FAF4EC]/75 underline underline-offset-2 cursor-pointer"
           >
             {t.dismiss}
           </button>
