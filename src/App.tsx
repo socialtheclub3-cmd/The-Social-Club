@@ -3,13 +3,10 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home';
-import Preloader from './components/ui/Preloader';
 import ScrollProgress from './components/ui/ScrollProgress';
 import WhatsAppButton from './components/ui/WhatsAppButton';
 import CookieConsent from './components/ui/CookieConsent';
 import ExitIntentPopup from './components/ui/ExitIntentPopup';
-import StickyCTA from './components/ui/StickyCTA';
-import Chatbot from './components/ui/Chatbot';
 import EasterEgg from './components/ui/EasterEgg';
 
 // Lazy loaded secondary & admin pages for fast initial load
@@ -43,23 +40,22 @@ function App() {
   const isAdmin = location.pathname.startsWith('/admin');
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-[#FAF4EC] dark:bg-[#1E1E1E] text-[#1E1E1E] dark:text-[#FAF4EC]">
       <ScrollToTop />
-      {!isAdmin && <Preloader />}
       {!isAdmin && <ScrollProgress />}
-
-      {!isAdmin && <CookieConsent />}
       {!isAdmin && <Navbar />}
-      {!isAdmin && <StickyCTA />}
       {!isAdmin && <WhatsAppButton />}
-      {!isAdmin && <Chatbot />}
+      {!isAdmin && <CookieConsent />}
       {!isAdmin && <ExitIntentPopup />}
       {!isAdmin && <EasterEgg />}
-      <Suspense fallback={
-        <div className="min-h-[50vh] flex items-center justify-center">
-          <div className="w-8 h-8 rounded-full border-2 border-[#A78BFA] border-t-transparent animate-spin" />
-        </div>
-      }>
+
+      <Suspense
+        fallback={
+          <div className="min-h-[50vh] flex items-center justify-center bg-[#FAF4EC] dark:bg-[#1E1E1E]">
+            <div className="w-8 h-8 rounded-full border-2 border-[#A78BFA] border-t-transparent animate-spin" />
+          </div>
+        }
+      >
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/ar" element={<Home />} />
@@ -75,6 +71,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+
       {!isAdmin && <Footer />}
     </div>
   );
