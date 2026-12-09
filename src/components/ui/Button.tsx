@@ -3,7 +3,7 @@ import MagneticButton from './MagneticButton';
 
 interface ButtonProps {
   children: React.ReactNode;
-  variant?: 'primary' | 'secondary' | 'ghost' | 'outline';
+  variant?: 'primary' | 'secondary' | 'outline' | 'cream' | 'outline-cream' | 'ghost';
   size?: 'sm' | 'md' | 'lg';
   href?: string;
   onClick?: (e: React.MouseEvent) => void;
@@ -25,39 +25,53 @@ const Button: React.FC<ButtonProps> = ({
   id,
 }) => {
   const baseStyles = `
-    inline-flex items-center justify-center gap-2 font-semibold
-    transition-all duration-300 ease-in-out cursor-pointer
+    inline-flex items-center justify-center gap-2 rounded-full font-label
+    transition-all duration-200 ease-in-out cursor-pointer
     focus-visible:outline-2 focus-visible:outline-offset-2
-    disabled:opacity-50 disabled:cursor-not-allowed select-none
+    disabled:opacity-50 disabled:cursor-not-allowed select-none whitespace-nowrap
   `;
 
   const sizeStyles = {
-    sm: 'px-4 py-2 text-sm rounded-lg',
-    md: 'px-6 py-3 text-base rounded-xl',
-    lg: 'px-8 py-4 text-base rounded-xl',
+    sm: 'px-5 py-2.5 text-[12px]',
+    md: 'px-6 py-3.5 text-[12px]',
+    lg: 'px-8 py-4 text-[12px]',
   };
 
-  const variantStyles = {
+  const variantStyles: Record<NonNullable<ButtonProps['variant']>, string> = {
     primary: `
-      bg-[#1E1E1E] text-white
-      hover:bg-[#A78BFA] hover:shadow-lg hover:shadow-[#A78BFA]/20
+      bg-[#1E1E1E] text-[#FAF4EC]
+      hover:bg-[#A78BFA] hover:text-[#1E1E1E]
+      dark:bg-[#A78BFA] dark:text-[#1E1E1E]
+      dark:hover:bg-[#FAF4EC] dark:hover:text-[#1E1E1E]
       active:scale-[0.98]
     `,
     secondary: `
-      bg-[#A78BFA] text-white
-      hover:bg-[#8B6EF8] hover:shadow-lg hover:shadow-[#A78BFA]/30
+      bg-[#A78BFA] text-[#1E1E1E]
+      hover:bg-[#FAF4EC] hover:text-[#1E1E1E]
       active:scale-[0.98]
     `,
-    ghost: `
-      bg-transparent text-[#1E1E1E] dark:text-white
-      border border-[#1E1E1E]/20 dark:border-white/20
-      hover:border-[#A78BFA] hover:text-[#A78BFA]
+    cream: `
+      bg-[#FAF4EC] text-[#1E1E1E]
+      hover:bg-[#A78BFA] hover:text-[#1E1E1E]
       active:scale-[0.98]
     `,
     outline: `
-      bg-transparent text-white
-      border border-white/40
-      hover:bg-white hover:text-[#1E1E1E]
+      bg-transparent text-[#1E1E1E] border-[1.5px] border-[#1E1E1E]
+      hover:bg-[#1E1E1E] hover:text-[#FAF4EC]
+      dark:text-[#FAF4EC] dark:border-[#FAF4EC]
+      dark:hover:bg-[#FAF4EC] dark:hover:text-[#1E1E1E]
+      active:scale-[0.98]
+    `,
+    'outline-cream': `
+      bg-transparent text-[#FAF4EC] border-[1.5px] border-[#FAF4EC]
+      hover:bg-[#FAF4EC] hover:text-[#1E1E1E]
+      active:scale-[0.98]
+    `,
+    ghost: `
+      bg-transparent text-[#1E1E1E] border-[1.5px] border-[#1E1E1E]
+      hover:bg-[#1E1E1E] hover:text-[#FAF4EC]
+      dark:text-[#FAF4EC] dark:border-[#FAF4EC]
+      dark:hover:bg-[#FAF4EC] dark:hover:text-[#1E1E1E]
       active:scale-[0.98]
     `,
   };
