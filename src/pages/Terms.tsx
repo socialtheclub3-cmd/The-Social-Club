@@ -14,36 +14,36 @@ const Terms: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F8F4EE] dark:bg-[#121212] pt-24 pb-16 text-[#1E1E1E] dark:text-white transition-colors duration-300">
+    <div className="min-h-screen bg-[#FAF4EC] dark:bg-[#1E1E1E] pt-28 pb-16 text-[#1E1E1E] dark:text-[#FAF4EC] transition-colors duration-300">
       <SEO
         title={isAr ? 'شروط الاستخدام' : 'Terms of Service'}
         description={
           isAr
-            ? 'شروط الاستخدام لوكالة ذا سوشيال كلوب في مصر.'
+            ? 'شروط الاستخدام لوكالة The Social Club في مصر.'
             : 'Terms of Service for The Social Club'
         }
         url="/terms"
       />
       <div className="container-custom max-w-4xl mx-auto">
         <div className="mb-8">
-          <Link to={localizePath('/', lang)} className="text-[#A78BFA] font-bold hover:underline">
-            {isAr ? '← العودة للرئيسية' : '← Back to Home'}
+          <Link to={localizePath('/', lang)} className="text-sm font-semibold text-[#1E1E1E] dark:text-[#A78BFA] underline underline-offset-4">
+            {isAr ? '→ العودة للرئيسية' : '← Back to Home'}
           </Link>
         </div>
-        
-        <div className="flex items-center gap-4 mb-12">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#A78BFA] to-[#FF8FB1] flex items-center justify-center text-white shadow-lg">
-            <CheckCircle size={32} />
+
+        <div className="flex items-center gap-4 mb-10">
+          <div className="w-14 h-14 rounded-2xl bg-[#7ED6B7] text-[#1E1E1E] flex items-center justify-center flex-shrink-0">
+            <CheckCircle size={28} />
           </div>
-          <h1 className="text-4xl md:text-5xl font-black">
+          <h1 className="font-heading text-[32px] leading-[36px] md:text-[48px] md:leading-[52px] font-bold">
             {isAr ? 'شروط الاستخدام' : 'Terms of Service'}
           </h1>
         </div>
 
-        <div className="bg-white dark:bg-[#1A1A1A] p-8 md:p-12 rounded-[2rem] shadow-xl border border-[#1E1E1E]/5 dark:border-white/5 space-y-8 text-sm md:text-base leading-relaxed">
+        <div className="bg-[#FBE3E0] dark:bg-[#1E1E1E] p-8 md:p-12 rounded-3xl border border-[#1E1E1E]/12 dark:border-[#FAF4EC]/15 space-y-8 text-[15px] md:text-[16px] leading-[26px]">
           {isAr ? (
             <>
-              <p className="font-bold text-[#A78BFA]">آخر تحديث: {new Date().toLocaleDateString('ar-EG')}</p>
+              <p className="font-semibold text-[#1E1E1E] dark:text-[#A78BFA]">آخر تحديث: {new Date().toLocaleDateString('ar-EG')}</p>
               <section>
                 <h2 className="text-2xl font-black mb-4">1. القبول بالشروط</h2>
                 <p>باستخدامك لموقع "The Social Club" أو التعاقد معنا لتقديم خدمات تسويقية، فإنك توافق على الالتزام بهذه الشروط والأحكام. إذا كنت لا توافق على أي جزء منها، يُرجى عدم استخدام موقعنا.</p>
@@ -67,7 +67,7 @@ const Terms: React.FC = () => {
             </>
           ) : (
             <>
-              <p className="font-bold text-[#A78BFA]">Last Updated: {new Date().toLocaleDateString('en-US')}</p>
+              <p className="font-semibold text-[#1E1E1E] dark:text-[#A78BFA]">Last Updated: {new Date().toLocaleDateString('en-US')}</p>
               <section>
                 <h2 className="text-2xl font-black mb-4">1. Acceptance of Terms</h2>
                 <p>By accessing or using the "The Social Club" website or engaging our marketing services, you agree to be bound by these Terms of Service. If you do not agree to any part of these terms, please do not use our website.</p>
