@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Sparkles, Zap, Layers, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Check, Sparkles, Zap, Layers } from 'lucide-react';
 import AnimatedSection from '../ui/AnimatedSection';
 import SectionHeading from '../ui/SectionHeading';
 import TiltCard from '../ui/TiltCard';
@@ -10,7 +10,6 @@ const Pricing: React.FC = () => {
   const { lang } = useApp();
   const t = translations[lang].pricing;
   const isAr = lang === 'ar';
-  const ArrowIcon = isAr ? ArrowLeft : ArrowRight;
 
   const plans = [
     {
@@ -18,7 +17,7 @@ const Pricing: React.FC = () => {
       key: 'plan1',
       data: t.plan1,
       icon: Zap,
-      accent: '#FF8A3D',
+      accent: '#FF8FB1',
       popular: false,
     },
     {
@@ -56,13 +55,10 @@ const Pricing: React.FC = () => {
   return (
     <section
       id="pricing"
-      className="section-padding bg-[#FBF6EF] dark:bg-[#121212] overflow-hidden transition-colors duration-300 relative"
+      className="section-padding bg-[#FAF4EC] dark:bg-[#1E1E1E] overflow-hidden transition-colors duration-300"
       aria-label="Pricing tracks"
     >
-      {/* Background glow effects */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#A78BFA]/10 blur-[130px] rounded-full pointer-events-none" />
-
-      <div className="container-custom relative z-10">
+      <div className="container-custom">
         <AnimatedSection className="text-center mb-12">
           <SectionHeading
             eyebrow={t.badge}
@@ -72,76 +68,70 @@ const Pricing: React.FC = () => {
           />
         </AnimatedSection>
 
-        {/* Pricing Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
+        {/* Cream Cards on Cream BG */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch max-w-6xl mx-auto">
           {plans.map((plan, idx) => {
             const Icon = plan.icon;
 
             return (
-              <AnimatedSection key={plan.id} delay={idx * 120} className="flex w-full">
+              <AnimatedSection key={plan.id} delay={idx * 80} className="flex w-full">
                 <TiltCard className="w-full h-full flex">
                   <div
-                    className={`w-full h-full rounded-3xl p-8 transition-all duration-500 flex flex-col justify-between relative ${
+                    className={`w-full h-full rounded-3xl p-8 flex flex-col justify-between relative bg-[#FAF4EC] dark:bg-[#1E1E1E] ${
                       plan.popular
-                        ? 'bg-white dark:bg-[#1E1E1E] border-2 border-[#A78BFA] shadow-xl shadow-[#A78BFA]/10 lg:-translate-y-3'
-                        : 'bg-white dark:bg-[#181818] border border-[#1E1E1E]/8 dark:border-white/10 shadow-sm hover:border-[#1E1E1E]/20 dark:hover:border-white/20'
+                        ? 'border-2 border-[#A78BFA] lg:-translate-y-2'
+                        : 'border-[1.5px] border-[#1E1E1E]/15 dark:border-[#FAF4EC]/15'
                     }`}
                   >
-                    {/* Popular Badge */}
+                    {/* Popular Badge: solid lavender pill with charcoal text */}
                     {plan.popular && (
-                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#A78BFA] to-[#FF8FB1] text-white font-black text-[11px] tracking-wider uppercase shadow-md flex items-center gap-1.5 whitespace-nowrap">
-                        <Sparkles size={12} />
+                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#A78BFA] text-[#1E1E1E] font-label text-[11px] whitespace-nowrap">
                         {t.popularBadge}
                       </div>
                     )}
 
                     <div>
                       {/* Header */}
-                      <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center justify-between mb-5">
                         <div
-                          className="w-12 h-12 rounded-2xl flex items-center justify-center"
-                          style={{ backgroundColor: `${plan.accent}18` }}
+                          className="w-11 h-11 rounded-2xl flex items-center justify-center"
+                          style={{ backgroundColor: plan.accent }}
                         >
-                          <Icon size={22} style={{ color: plan.accent }} />
+                          <Icon size={20} className="text-[#1E1E1E]" strokeWidth={2.2} />
                         </div>
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#1E1E1E]/40 dark:text-white/40">
-                          {isAr ? `المسار 0${idx + 1}` : `Track 0${idx + 1}`}
+                        <span className="font-label text-[11px] text-[#1E1E1E] dark:text-[#FAF4EC]">
+                          {isAr ? `المسار 0${idx + 1}` : `TRACK 0${idx + 1}`}
                         </span>
                       </div>
 
-                      <h3 className="text-2xl font-black text-[#1E1E1E] dark:text-white mb-2">
+                      <h3 className="font-heading text-2xl font-bold text-[#1E1E1E] dark:text-[#FAF4EC] mb-2">
                         {plan.data.name}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#1E1E1E]/65 dark:text-white/65 leading-relaxed min-h-[40px] mb-6">
+                      <p className="text-[15px] leading-[24px] text-[#1E1E1E]/85 dark:text-[#FAF4EC]/85 min-h-[48px] mb-5">
                         {plan.data.tagline}
                       </p>
 
-                      {/* Price Display */}
-                      <div className="mb-6 pb-6 border-b border-[#1E1E1E]/8 dark:border-white/10">
-                        <div className="flex items-baseline gap-1.5">
-                          <span className="text-2xl font-black tracking-tight text-[#1E1E1E] dark:text-white">
-                            {isAr ? 'تسعير مخصص' : 'Custom Quote'}
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-[#1E1E1E]/55 dark:text-white/55 mt-1">
+                      {/* Small Jost label replacing big "Custom Quote" */}
+                      <div className="mb-6 pb-5 border-b border-[#1E1E1E]/12 dark:border-[#FAF4EC]/15">
+                        <p className="text-xs font-medium text-[#1E1E1E] dark:text-[#FAF4EC]">
                           {isAr
-                            ? 'يُحدد السعر الواضح بعد مكالمة الـ 30 دقيقة المجانية'
-                            : 'Clear monthly scope & price shared after your free 30-min call'}
+                            ? 'يُحدد السعر بعد مكالمة مجانية 30 دقيقة'
+                            : 'Price shared after a free 30-min call'}
                         </p>
                       </div>
 
                       {/* Features list */}
-                      <ul className="space-y-3.5 mb-8">
+                      <ul className="space-y-3 mb-8">
                         {plan.data.features.map((feature, fIdx) => (
                           <li
                             key={fIdx}
-                            className="flex items-start gap-3 text-xs sm:text-sm leading-relaxed text-[#1E1E1E]/80 dark:text-white/80"
+                            className="flex items-start gap-3 text-[15px] leading-[24px] text-[#1E1E1E] dark:text-[#FAF4EC]"
                           >
                             <div
-                              className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
-                              style={{ backgroundColor: `${plan.accent}25` }}
+                              className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
+                              style={{ backgroundColor: plan.accent }}
                             >
-                              <Check size={11} style={{ color: plan.accent }} strokeWidth={3} />
+                              <Check size={11} className="text-[#1E1E1E]" strokeWidth={3} />
                             </div>
                             <span>{feature}</span>
                           </li>
@@ -149,19 +139,18 @@ const Pricing: React.FC = () => {
                       </ul>
                     </div>
 
-                    {/* Action CTA */}
+                    {/* Pill button with ONE arrow only */}
                     <div>
                       <button
                         type="button"
                         onClick={() => handleSelectPlan(plan.data.name)}
-                        className={`w-full py-3.5 px-6 rounded-2xl font-bold text-sm transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer ${
+                        className={`w-full py-3.5 px-6 rounded-full font-label transition-colors duration-200 flex items-center justify-center cursor-pointer ${
                           plan.popular
-                            ? 'bg-[#A78BFA] hover:bg-[#906fe7] text-[#1E1E1E] shadow-md shadow-[#A78BFA]/30 hover:scale-[1.02]'
-                            : 'bg-[#1E1E1E]/5 dark:bg-white/10 hover:bg-[#1E1E1E] dark:hover:bg-white hover:text-white dark:hover:text-[#121212] text-[#1E1E1E] dark:text-white'
+                            ? 'bg-[#A78BFA] text-[#1E1E1E] hover:bg-[#1E1E1E] hover:text-[#FAF4EC] dark:hover:bg-[#FAF4EC] dark:hover:text-[#1E1E1E]'
+                            : 'bg-[#1E1E1E] text-[#FAF4EC] hover:bg-[#A78BFA] hover:text-[#1E1E1E] dark:bg-[#FAF4EC] dark:text-[#1E1E1E] dark:hover:bg-[#A78BFA]'
                         }`}
                       >
-                        <span>{t.planCta}</span>
-                        <ArrowIcon size={16} />
+                        {t.planCta}
                       </button>
                     </div>
                   </div>
@@ -172,9 +161,9 @@ const Pricing: React.FC = () => {
         </div>
 
         {/* Note under the cards */}
-        <AnimatedSection delay={300} className="mt-12 max-w-3xl mx-auto">
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#A78BFA]/10 border border-[#A78BFA]/20 text-center">
-            <p className="text-xs sm:text-sm text-[#1E1E1E]/80 dark:text-white/80 leading-relaxed font-medium">
+        <AnimatedSection delay={160} className="mt-10 max-w-3xl mx-auto">
+          <div className="p-5 rounded-3xl bg-[#FBE3E0] dark:bg-[#1E1E1E] border border-[#1E1E1E]/10 dark:border-[#FAF4EC]/15 text-center">
+            <p className="text-[15px] leading-[24px] text-[#1E1E1E] dark:text-[#FAF4EC] font-medium">
               {t.note}
             </p>
           </div>
