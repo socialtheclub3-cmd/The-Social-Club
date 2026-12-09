@@ -71,20 +71,11 @@ export default function ClubDoorHero() {
     }
 
     document.documentElement.dataset.heroDoor = 'closed';
-    timers.current.push(setTimeout(openDoor, 2000));
-
-    const first = () => openDoor();
-    const opts: AddEventListenerOptions = { once: true, passive: true };
-    window.addEventListener('wheel', first, opts);
-    window.addEventListener('touchmove', first, opts);
-    window.addEventListener('keydown', first, { once: true });
+    timers.current.push(setTimeout(openDoor, 6000));
 
     return () => {
       timers.current.forEach(clearTimeout);
       timers.current = [];
-      window.removeEventListener('wheel', first, opts);
-      window.removeEventListener('touchmove', first, opts);
-      window.removeEventListener('keydown', first);
       delete document.documentElement.dataset.heroDoor;
     };
   }, [instant, openDoor]);
