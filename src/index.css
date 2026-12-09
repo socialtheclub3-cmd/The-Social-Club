@@ -2,28 +2,29 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --font-heading: "Fredoka", system-ui, sans-serif;
+  --font-accent: "Kaushan Script", cursive;
+  --font-ar-sans: "Alexandria", system-ui, sans-serif;
+  --font-ar-heading: "Baloo Bhaijaan 2", system-ui, sans-serif;
 
-  /* Brand Colors */
+  /* Official Brand Colors (v2) */
   --color-charcoal: #1E1E1E;
-  --color-charcoal-light: #2E2E2E;
   --color-lavender: #A78BFA;
-  --color-lavender-light: #C4B0FC;
-  --color-lavender-dark: #8B6EF8;
+  --color-cream: #FAF4EC;
+  --color-blush: #FBE3E0;
   --color-pink: #FF8FB1;
   --color-orange: #FF8A3D;
   --color-yellow: #FFD166;
   --color-mint: #7ED6B7;
-  --color-cream: #FBF6EF;
-  --color-cream-dark: #F3EBE0;
 
   /* Spacing */
-  --spacing-section: 6rem;
-  --spacing-section-sm: 4rem;
+  --spacing-section: 5.5rem;
+  --spacing-section-sm: 3.5rem;
 
   /* Border radius */
   --radius-card: 1.5rem;
-  --radius-btn: 0.75rem;
+  --radius-btn: 9999px;
 }
 
 @layer base {
@@ -33,83 +34,77 @@
 
   html {
     scroll-behavior: smooth;
+    font-family: "Jost", system-ui, sans-serif;
+  }
+
+  html[lang="ar"],
+  html[dir="rtl"] {
+    font-family: "Alexandria", system-ui, sans-serif;
   }
 
   body {
-    font-family: "Poppins", system-ui, sans-serif;
-    background-color: #FBF6EF;
+    font-family: "Jost", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 26px;
+    background-color: #FAF4EC;
     color: #1E1E1E;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  /* Dark mode overrides */
+  html[lang="ar"] body,
+  html[dir="rtl"] body {
+    font-family: "Alexandria", system-ui, sans-serif;
+    letter-spacing: 0 !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Fredoka", system-ui, sans-serif;
+    text-wrap: balance;
+    letter-spacing: 0;
+  }
+
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4,
+  html[lang="ar"] h5,
+  html[lang="ar"] h6,
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] h5,
+  html[dir="rtl"] h6 {
+    font-family: "Baloo Bhaijaan 2", system-ui, sans-serif;
+    letter-spacing: 0 !important;
+  }
+
+  /* Zero letter-spacing on Arabic everywhere */
+  html[lang="ar"] *,
+  html[dir="rtl"] * {
+    letter-spacing: 0 !important;
+  }
+
+  /* Dark mode: Charcoal #1E1E1E + Cream #FAF4EC + Lavender #A78BFA */
   html.dark body {
-    background-color: #121212;
-    color: #F3F4F6;
-  }
-
-  html.dark .bg-\[\#FBF6EF\] {
-    background-color: #121212 !important;
-  }
-
-  html.dark .bg-\[\#FBF6EF\]\/95 {
-    background-color: rgba(18, 18, 18, 0.92) !important;
-  }
-
-  html.dark .bg-white {
-    background-color: #1E1E1E !important;
-  }
-
-  html.dark .text-\[\#1E1E1E\] {
-    color: #F9FAFB !important;
-  }
-
-  html.dark .text-\[\#1E1E1E\]\/70 {
-    color: rgba(249, 250, 251, 0.7) !important;
-  }
-
-  html.dark .text-\[\#1E1E1E\]\/55 {
-    color: rgba(249, 250, 251, 0.55) !important;
-  }
-
-  html.dark .text-\[\#1E1E1E\]\/45 {
-    color: rgba(249, 250, 251, 0.45) !important;
-  }
-
-  html.dark .text-\[\#1E1E1E\]\/15 {
-    color: rgba(249, 250, 251, 0.15) !important;
-  }
-
-  html.dark .border-\[\#1E1E1E\]\/10 {
-    border-color: rgba(255, 255, 255, 0.12) !important;
-  }
-
-  html.dark .border-\[\#1E1E1E\]\/20 {
-    border-color: rgba(255, 255, 255, 0.2) !important;
-  }
-
-  html.dark .border-gray-200 {
-    border-color: rgba(255, 255, 255, 0.1) !important;
-  }
-
-  html.dark .bg-gray-50 {
-    background-color: #181818 !important;
+    background-color: #1E1E1E;
+    color: #FAF4EC;
   }
 
   html.dark input,
   html.dark select,
   html.dark textarea {
-    background-color: #1E1E1E !important;
-    color: #F9FAFB !important;
-    border-color: rgba(255, 255, 255, 0.18) !important;
+    background-color: #1E1E1E;
+    color: #FAF4EC;
+    border-color: rgba(250, 244, 236, 0.2);
   }
 
   ::selection {
     background-color: #A78BFA;
-    color: white;
+    color: #1E1E1E;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -123,19 +118,65 @@
 }
 
 @layer utilities {
+  .font-heading {
+    font-family: "Fredoka", system-ui, sans-serif;
+    text-wrap: balance;
+    letter-spacing: 0;
+  }
+
+  html[lang="ar"] .font-heading,
+  html[dir="rtl"] .font-heading {
+    font-family: "Baloo Bhaijaan 2", system-ui, sans-serif;
+  }
+
+  .font-label {
+    font-family: "Jost", system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+  }
+
+  html[lang="ar"] .font-label,
+  html[dir="rtl"] .font-label {
+    font-family: "Alexandria", system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0 !important;
+  }
+
+  .accent-word {
+    font-family: "Kaushan Script", cursive;
+    font-weight: 400;
+    color: #A78BFA;
+    display: inline-block;
+    transform: rotate(-5deg);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  html[lang="ar"] .accent-word,
+  html[dir="rtl"] .accent-word {
+    font-family: "Baloo Bhaijaan 2", system-ui, sans-serif;
+    font-weight: 800;
+    color: #A78BFA;
+    transform: none;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
 
   .section-padding {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
   }
 
   @media (max-width: 768px) {
     .section-padding {
-      padding-top: 4rem;
-      padding-bottom: 4rem;
+      padding-top: 3.5rem;
+      padding-bottom: 3.5rem;
     }
   }
 
@@ -144,8 +185,8 @@
     max-width: 1280px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
 
   @media (min-width: 768px) {
@@ -168,11 +209,14 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FBF6EF;
+  background: #FAF4EC;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: #1E1E1E;
 }
 ::-webkit-scrollbar-thumb {
   background: #A78BFA;
-  border-radius: 3px;
+  border-radius: 9999px;
 }
 
 /* Animated underline link */
@@ -184,69 +228,28 @@
   content: '';
   position: absolute;
   left: 0;
-  bottom: -2px;
+  bottom: -3px;
   width: 0;
   height: 2px;
   background-color: #A78BFA;
-  transition: width 0.3s ease;
+  transition: width 0.25s ease;
 }
 .link-underline:hover::after {
   width: 100%;
 }
 
-/* Spark decoration */
-.spark {
-  display: inline-block;
-  width: 6px;
-  height: 28px;
-  border-radius: 3px;
-  transform: rotate(-15deg);
-}
-
 /* Card hover lift */
 .card-lift {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .card-lift:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 60px rgba(30, 30, 30, 0.12);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(30, 30, 30, 0.1);
 }
 
 /* Focus visible */
 :focus-visible {
   outline: 2px solid #A78BFA;
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #A78BFA 0%, #FF8FB1 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Brand gradient background (for dark sections) */
-.brand-gradient-bg {
-  background: linear-gradient(135deg, #9B7EC8 0%, #C47E9A 55%, #D48A7A 100%);
-}
-
-
-
-/* Marquee Animation */
-@keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
-.animate-marquee {
-  animation: marquee 30s linear infinite;
-}
-html[dir="rtl"] .animate-marquee {
-  animation: marquee-rtl 30s linear infinite;
-}
-@keyframes marquee-rtl {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(50%); }
-}
-
