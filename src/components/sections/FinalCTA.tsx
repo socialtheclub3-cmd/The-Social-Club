@@ -1,72 +1,58 @@
 import React from 'react';
 import Button from '../ui/Button';
 import AnimatedSection from '../ui/AnimatedSection';
+import SparkCluster from '../ui/SparkCluster';
 import { useApp } from '../../context/AppContext';
 import { translations } from '../../data/translations';
 import { goToFreeAuditForm } from '../../utils/contactHelper';
 
 const FinalCTA: React.FC = () => {
   const { lang } = useApp();
+  const isAr = lang === 'ar';
   const t = translations[lang].finalCta;
-
-  const handleScroll = (e: React.MouseEvent) => {
-    goToFreeAuditForm(e);
-  };
 
   return (
     <section
       id="cta"
-      className="relative overflow-hidden py-24 lg:py-32 brand-gradient-bg transition-colors duration-300"
+      className="relative overflow-hidden section-padding bg-[#A78BFA] text-[#1E1E1E]"
       aria-label="Call to action"
     >
-      {/* Background decorations */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div
-          className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full opacity-[0.14]"
-          style={{ background: 'radial-gradient(circle, #A78BFA 0%, transparent 70%)' }}
-        />
-        <div
-          className="absolute -bottom-32 -right-32 w-[400px] h-[400px] rounded-full opacity-[0.12]"
-          style={{ background: 'radial-gradient(circle, #FF8FB1 0%, transparent 70%)' }}
-        />
-        {/* Sparks */}
-        <div className={`absolute top-1/4 ${lang === 'ar' ? 'left-[20%]' : 'right-[20%]'} flex flex-col gap-2 items-center opacity-60`}>
-          <div className="w-[4px] h-[24px] rounded-full bg-[#FF8FB1]" style={{ transform: 'rotate(-15deg)' }} />
-          <div className="w-[4px] h-[18px] rounded-full bg-[#FF8A3D]" style={{ transform: 'rotate(10deg)', marginLeft: '10px' }} />
-          <div className="w-[4px] h-[14px] rounded-full bg-[#FFD166]" style={{ transform: 'rotate(-5deg)', marginLeft: '-5px' }} />
-        </div>
-      </div>
-
       <div className="container-custom relative z-10 text-center">
         <AnimatedSection>
-          <span className="inline-flex items-center gap-2 mb-6">
-            <span className="w-2 h-2 rounded-full bg-[#1E1E1E]" />
-            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#1E1E1E]">
-              {t.badge}
-            </span>
+          <span className="inline-flex items-center gap-2 mb-5 font-label text-[#1E1E1E]">
+            <span className="w-2 h-2 rounded-full bg-[#1E1E1E]" aria-hidden="true" />
+            <span>{t.badge}</span>
           </span>
 
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.12] mb-6">
-            {t.title}
+          <h2 className="font-heading font-bold text-[32px] leading-[38px] md:text-[48px] md:leading-[54px] text-[#1E1E1E] mb-5 max-w-3xl mx-auto">
+            <span>{t.titleStart}</span>{' '}
+            <span className="accent-word !text-[#1E1E1E] mx-1">{t.titleAccent}</span>{' '}
+            <span>{t.titleEnd}</span>
+            <SparkCluster
+              size="sm"
+              className={`align-top -mt-2 ${isAr ? 'mr-1.5 -scale-x-100' : 'ml-1.5'}`}
+            />
           </h2>
 
-          <p className="text-base sm:text-lg text-white/70 max-w-xl mx-auto leading-relaxed mb-10">
+          <p className="text-[16px] leading-[26px] text-[#1E1E1E] max-w-xl mx-auto mb-9">
             {t.desc}
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
+            {/* Primary charcoal pill with cream text on lavender section */}
             <Button
               href="#contact"
-              variant="secondary"
+              variant="primary"
               size="lg"
               id="final-cta-btn"
-              onClick={handleScroll}
+              className="dark:!bg-[#1E1E1E] dark:!text-[#FAF4EC] hover:!bg-[#FAF4EC] hover:!text-[#1E1E1E]"
+              onClick={goToFreeAuditForm}
             >
               {t.ctaBtn}
             </Button>
             <a
               href="mailto:socialtheclub.3@gmail.com"
-              className="text-sm font-bold text-white/60 hover:text-white transition-colors duration-200"
+              className="text-sm font-semibold text-[#1E1E1E] underline underline-offset-4 hover:opacity-80 transition-opacity"
             >
               {t.emailUs}
             </a>
