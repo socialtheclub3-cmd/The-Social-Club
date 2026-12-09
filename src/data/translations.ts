@@ -10,8 +10,15 @@ export const translations = {
     },
     hero: {
       badge: 'MARKETING GROWTH AGENCY',
+      doorsOpen: 'The doors are open',
+      knockToEnter: 'Knock to enter',
+      comeOnIn: 'Come on in!',
+      plaqueLine1: 'Growing',
+      plaqueLine2: 'brands only',
+      headlineWord1: 'Growth,',
+      headlineWord2: 'made',
+      headlineAccent: 'Social',
       headlineStart: 'Growth, made ',
-      headlineAccent: 'Social.',
       subheadline:
         'We help brands get seen, get leads and get booked, with social media, websites and lead funnels built to work together.',
       startProject: 'Get a Free Audit →',
@@ -227,8 +234,15 @@ export const translations = {
     },
     hero: {
       badge: 'وكالة تسويق ونمو رقمي',
-      headlineStart: 'النمو الرقمي... بطابع ',
+      doorsOpen: 'الأبواب مفتوحة الآن',
+      knockToEnter: 'اطرق الباب للدخول',
+      comeOnIn: 'تفضّل بالدخول!',
+      plaqueLine1: 'للبراندات',
+      plaqueLine2: 'الطموحة فقط',
+      headlineWord1: 'النمو الرقمي...',
+      headlineWord2: 'بطابع',
       headlineAccent: 'تفاعلي.',
+      headlineStart: 'النمو الرقمي... بطابع ',
       subheadline:
         'نساعد العلامات التجارية على الانتشار، وجلب Leads، وزيادة الحجوزات، من خلال Social Media والمواقع ومسارات Lead Generation المصممة للعمل معاً.',
       startProject: 'احصل على تدقيق مجاني ←',
