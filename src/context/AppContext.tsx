@@ -76,9 +76,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     root.setAttribute('lang', lang);
     root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     if (lang === 'ar') {
-      document.body.style.fontFamily = '"Cairo", "Poppins", system-ui, sans-serif';
+      document.body.style.fontFamily = '"Alexandria", system-ui, sans-serif';
     } else {
-      document.body.style.fontFamily = '"Poppins", system-ui, sans-serif';
+      document.body.style.fontFamily = '"Jost", system-ui, sans-serif';
     }
   }, [lang]);
 
